@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { DIMENSIONS, PORTAL, rgb } from '$lib/dimensions';
+	import { PORTAL } from '$lib/dimensions';
 
 	let canvas: HTMLCanvasElement;
 
@@ -51,6 +51,47 @@
 			});
 		}
 
+		/* Rooftops along the bottom for the spiders to swing over, painted once per resize. Lit
+		   windows are kept so a few can blink out on twos. */
+		const city = document.createElement('canvas');
+		const cg = city.getContext('2d')!;
+		let cityH = 0;
+		let lit: { x: number; y: number }[] = [];
+		function paintCity() {
+			cityH = Math.min(h * 0.3, 300) + DOT_PAD;
+			city.width = Math.floor((w + DOT_PAD * 2) * dpr);
+			city.height = Math.floor(cityH * dpr);
+			cg.setTransform(dpr, 0, 0, dpr, 0, 0);
+			lit = [];
+			const glow = ['255,245,225', '255,245,225', '0,229,255', '255,45,150'];
+			for (const near of [false, true]) {
+				let x = -10;
+				for (let i = 0; x < w + DOT_PAD * 2; i++) {
+					const seed = (near ? 300 : 100) + i;
+					const bw = 36 + rand(seed) * 70;
+					const bh = (cityH - DOT_PAD) * (near ? 0.75 : 1) * (0.3 + rand(seed + 0.5) * 0.7) + DOT_PAD;
+					const top = cityH - bh;
+					cg.fillStyle = near ? 'rgb(5,6,16)' : 'rgb(28,22,74)';
+					cg.fillRect(x, top, bw, bh);
+					if (near) {
+						cg.fillStyle = 'rgba(0,229,255,0.7)';
+						cg.fillRect(x - 2, top - 2, bw, 2);
+						cg.fillStyle = 'rgba(255,45,150,0.7)';
+						cg.fillRect(x + 2, top - 1, bw, 2);
+						for (let wy = top + 10; wy < cityH - DOT_PAD - 8; wy += 14)
+							for (let wx = x + 7; wx < x + bw - 10; wx += 11)
+								if (rand(wx * 1.3 + wy * 7.1) < 0.2) {
+									cg.fillStyle = `rgba(${glow[Math.floor(rand(wx + wy) * 4)]}, 0.75)`;
+									cg.fillRect(wx, wy, 5, 7);
+									lit.push({ x: wx, y: wy });
+								}
+						if (rand(seed + 0.7) < 0.35) cg.fillRect(x + bw * 0.6, top - 26, 2, 26);
+					}
+					x += bw + (near ? 6 + rand(seed + 0.9) * 40 : 0);
+				}
+			}
+		}
+
 		function dotPattern(size: number, r: number, col: string) {
 			const tile = document.createElement('canvas');
 			tile.width = tile.height = size;
@@ -64,30 +105,17 @@
 
 		const GLITCH = ['0,229,255', '255,45,150', '255,230,0', '140,90,255', '170,255,60'];
 
-		/* Plates add up on the dark page and overprint on the light one. */
-		const PAL = {
-			dark: {
-				web: rgb(DIMENSIONS.dark.ink),
-				ca1: rgb(DIMENSIONS.dark.plateA),
-				ca2: rgb(DIMENSIONS.dark.plateB),
-				comp: 'lighter' as GlobalCompositeOperation,
-				alpha: 1,
-				pulse: '255,105,105',
-				dotAlpha: 0.3,
-				fields: ['255,105,105', '200,0,54', rgb(DIMENSIONS.dark.plateA), '255,245,225', rgb(DIMENSIONS.dark.plateB)],
-				dust: ['255,245,225', '255,245,225', '255,245,225', '255,105,105', '0,229,255']
-			},
-			light: {
-				web: rgb(DIMENSIONS.light.ink),
-				ca1: rgb(DIMENSIONS.light.plateA),
-				ca2: rgb(DIMENSIONS.light.plateB),
-				comp: 'source-over' as GlobalCompositeOperation,
-				alpha: 0.66,
-				pulse: '200,0,54',
-				dotAlpha: 0.22,
-				fields: ['255,105,105', '200,0,54', rgb(DIMENSIONS.light.plateA), '12,24,68', rgb(DIMENSIONS.light.plateB)],
-				dust: ['12,24,68', '12,24,68', '12,24,68', '200,0,54', '0,169,192']
-			}
+		/* Plates add up on the dark page. Only mounted in the dark theme; the light one is InkBackground. */
+		const P = {
+			web: '255,245,225',
+			ca1: '0,229,255',
+			ca2: '255,45,150',
+			comp: 'lighter' as GlobalCompositeOperation,
+			alpha: 1,
+			pulse: '255,105,105',
+			dotAlpha: 0.3,
+			fields: ['255,105,105', '200,0,54', '0,229,255', '255,245,225', '255,45,150'],
+			dust: ['255,245,225', '255,245,225', '255,245,225', '255,105,105', '0,229,255']
 		};
 
 		const FIELDS = [
@@ -97,17 +125,6 @@
 			{ x: 0.08, y: 0.78, r: 0.3 },
 			{ x: 0.94, y: 0.12, r: 0.22 }
 		];
-
-		let P = PAL.dark;
-		let isDark = false;
-		function readTheme() {
-			isDark = document.documentElement.classList.contains('dark');
-			P = isDark ? PAL.dark : PAL.light;
-			paintDots();
-		}
-		readTheme();
-		const observer = new MutationObserver(readTheme);
-		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
 		function rand(seed: number) {
 			const s = Math.sin(seed * 12.9898) * 43758.5453;
@@ -214,6 +231,7 @@
 			g.setTransform(dpr, 0, 0, dpr, 0, 0);
 			build();
 			paintDots();
+			paintCity();
 		}
 
 		function spokeAngle(web: Web, i: number, t: number) {
@@ -413,7 +431,7 @@
 			g.font = "600 10px 'Fira Code', monospace";
 			g.letterSpacing = '2px';
 			const bw = g.measureText(text).width + 14;
-			g.fillStyle = isDark ? 'rgb(200,0,54)' : 'rgb(12,24,68)';
+			g.fillStyle = 'rgb(200,0,54)';
 			g.fillRect(-bw / 2 + 3, -7, bw, 20);
 			g.fillStyle = 'rgb(255,245,225)';
 			g.fillRect(-bw / 2, -10, bw, 20);
@@ -478,6 +496,15 @@
 			const drift = prefersReduced ? 0 : Math.sin(t * 0.15) * 12;
 			g.drawImage(dots, tx * 0.09 + drift - DOT_PAD, ty * 0.09 + drift * 0.6 - DOT_PAD, w + DOT_PAD * 2, h + DOT_PAD * 2);
 
+			const cx0 = tx * 0.05 - DOT_PAD;
+			const cy0 = h - cityH + DOT_PAD + ty * 0.1;
+			g.drawImage(city, cx0, cy0, w + DOT_PAD * 2, cityH);
+			g.fillStyle = 'rgb(5,6,16)';
+			for (let k = 0; k < 10 && lit.length; k++) {
+				const o = lit[Math.floor(rand(Math.floor(step / 6) * 0.37 + k * 11.1) * lit.length)];
+				g.fillRect(cx0 + o.x, cy0 + o.y, 5, 7);
+			}
+
 			g.lineCap = 'round';
 			const short = Math.min(w, h);
 			const boil = prefersReduced ? 0 : step % 3;
@@ -507,7 +534,7 @@
 						blob(x + Math.cos(da) * dd, y + Math.sin(da) * dd, R * (0.1 + rand(o.seed + d * 9) * 0.15), o.seed + d, boil);
 						g.fill();
 					}
-					g.strokeStyle = isDark ? 'rgba(255,255,255,0.5)' : `rgba(${INK},0.45)`;
+					g.strokeStyle = 'rgba(255,255,255,0.5)';
 					g.lineWidth = 0.8;
 					for (let k = 0; k < 2; k++) {
 						blob(x, y, R * (1.08 + k * 0.08), o.seed + 50 + k, boil);
@@ -536,7 +563,7 @@
 				const mouth = ngon(7, rf.seed * 30, mx, my, R * 0.58, rot * 1.2, 0.06);
 
 				// action lines re-drawn each twos frame (boil)
-				g.strokeStyle = isDark ? `rgba(${PORTAL.facet}, 0.55)` : `rgba(${INK}, 0.5)`;
+				g.strokeStyle = `rgba(${PORTAL.facet}, 0.55)`;
 				g.lineWidth = 1.4;
 				g.beginPath();
 				for (let k = 0; k < 22; k++) {
@@ -886,7 +913,7 @@
 						const sh = 4 + rand(s + 1) * 28;
 						const dx = (rand(s + 2) - 0.5) * 30;
 						g.drawImage(canvas, 0, sy * dpr, w * dpr, sh * dpr, dx, sy, w, sh);
-						g.fillStyle = `rgba(${GLITCH[i % GLITCH.length]}, ${isDark ? 0.25 : 0.18})`;
+						g.fillStyle = `rgba(${GLITCH[i % GLITCH.length]}, 0.25)`;
 						g.fillRect(rand(s + 4) * w, rand(s + 5) * h, 16 + rand(s + 6) * 90, 3 + rand(s + 7) * 12);
 					}
 				}
@@ -899,7 +926,6 @@
 		return () => {
 			cancelAnimationFrame(raf);
 			syncGlitch(false, 0);
-			observer.disconnect();
 			window.removeEventListener('resize', resize);
 			window.removeEventListener('mousemove', onMouse);
 		};

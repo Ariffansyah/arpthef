@@ -1,14 +1,10 @@
 <script lang="ts">
 	import { technologies } from '$lib/constant/apps';
 	import { intersect } from '$lib/actions/intersect';
-	import Character3D from '$lib/components/Character3D.svelte';
 	import ExperienceTabs from '$lib/components/ExperienceTabs.svelte';
-	import { theme } from '$lib/theme';
 	import { resolve } from '$app/paths';
 
 	let { data } = $props();
-
-	let character = $state<ReturnType<typeof Character3D>>();
 
 	const byCategory = (c: string) => data.experiences.filter((e) => e.category === c);
 	let workExperiences = $derived(byCategory('work'));
@@ -45,7 +41,7 @@
 	     short: tightens it on laptop-height screens so the dock never covers the bottom row. -->
 	<div
 		id="arpthef"
-		class="mb-32 grid grid-cols-1 gap-8 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:content-center lg:gap-x-10 lg:gap-y-12 short:gap-y-6 short:max-xl:gap-x-6"
+		class="mb-32 grid grid-cols-1 gap-8 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:content-center lg:gap-x-16 lg:gap-y-12 xl:gap-x-24 short:gap-y-6"
 		use:intersect
 	>
 		<div class="halo @container flex flex-col gap-3 short:gap-2 lg:col-start-1 lg:row-start-1 lg:self-start">
@@ -82,21 +78,7 @@
 			</div>
 		</div>
 
-		<button
-			type="button"
-			class="hidden w-64 cursor-pointer justify-self-center md:block lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center xl:w-80 short:max-xl:w-52"
-			aria-label="Poke {$theme === 'dark' ? 'Miles' : 'Gwen'}"
-			onclick={() => character?.poke()}
-		>
-			<div class="pointer-events-none aspect-4/5 w-full mask-b-from-55% mask-b-to-95%">
-				<Character3D bind:this={character} />
-			</div>
-			<p class="narasi relative mx-auto -mt-4 w-fit">
-				{$theme === 'dark' ? 'Miles · Earth-1610' : 'Gwen · Earth-65'}
-			</p>
-		</button>
-
-		<div class="halo flex flex-col gap-3 lg:col-start-3 lg:row-start-1 lg:self-start">
+		<div class="halo flex flex-col gap-3 lg:col-start-2 lg:row-start-1 lg:self-start">
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<h2 class="narasi w-fit">Latest Projects</h2>
 				<a
@@ -155,7 +137,7 @@
 			</ul>
 		</div>
 
-		<div class="halo flex flex-col gap-4 lg:col-start-3 lg:row-start-2 lg:self-start">
+		<div class="halo flex flex-col gap-4 lg:col-start-2 lg:row-start-2 lg:self-start">
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<h2 class="narasi w-fit">Stack & Contact</h2>
 				<a
@@ -318,6 +300,23 @@
 			calc(var(--ca) * -1em) 0 var(--plate-a),
 			calc(var(--ca) * 1em) 0 var(--plate-b),
 			0.06em 0.06em 0 #0c1844;
+	}
+	/* Ink theme: shu red with sand raked in rings round the corner stone, no comic web or dots. */
+	:global(html:not(.dark)) .splash {
+		--shadow: color-mix(in srgb, #15110e 30%, transparent);
+		background: #b8141c;
+	}
+	:global(html:not(.dark)) .splash::before {
+		background: repeating-radial-gradient(
+			circle at 100% 0%,
+			transparent 0 18px,
+			rgb(21 17 14 / 0.22) 18px 20px
+		);
+	}
+	:global(html:not(.dark)) .splash-title {
+		color: #fbf8f2;
+		-webkit-text-stroke: 0;
+		text-shadow: 0.05em 0.05em 0 rgb(21 17 14 / 0.45);
 	}
 
 	/* No panel, just a feathered wash so small text and icons stay legible over the busy background. */

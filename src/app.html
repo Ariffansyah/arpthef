@@ -3,16 +3,14 @@
 	<head>
 		<meta charset="utf-8" />
 		<script>
-			// Set the color theme before first paint to avoid a flash of the wrong mode.
+			// Set the color theme before first paint to avoid a flash of the wrong mode. Light is the
+			// default; dark only when the visitor picked it.
 			(function () {
 				try {
-					var stored = localStorage.getItem('theme');
-					var dark = stored
-						? stored === 'dark'
-						: window.matchMedia('(prefers-color-scheme: dark)').matches;
-					if (dark) document.documentElement.classList.add('dark');
+					if (localStorage.getItem('theme') === 'dark')
+						document.documentElement.classList.add('dark');
 				} catch (e) {}
-				// Few cores, little memory or Save-Data: Background3D, Character3D and app.css draw less.
+				// Few cores, little memory or Save-Data: the backgrounds and app.css draw less.
 				var n = navigator;
 				if (
 					(n.hardwareConcurrency || 8) <= 4 ||
@@ -34,7 +32,7 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Bangers&family=Fira+Code:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bangers&family=Kaisei+Tokumin:wght@800&family=Fira+Code:wght@400;500;600;700&display=swap"
 			rel="stylesheet"
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

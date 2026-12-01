@@ -6,12 +6,13 @@ import { PORTAL } from '$lib/dimensions';
 
 /**
  * Page changes as a symbiote: the next page oozes out of a point with tendrils racing ahead,
- * and the old one turns over inside it. Venom-black over a light page, Anti-Venom white over a
- * dark one, so the goo's leading edge always contrasts with the page it eats. Built on View
- * Transitions: the new page is clipped to the goo, and an SVG in the new page inks its rim.
+ * and the old one turns over inside it. Venom-black over the light ink page, Anti-Venom white
+ * over the dark comic, so the goo's leading edge always contrasts with the page it eats; the
+ * ink theme itself bleeds in red. Built on View Transitions: the new page is clipped to the
+ * goo, and an SVG in the new page inks its rim.
  */
 
-/** Twos, like Background3D. */
+/** Twos, like the backgrounds. */
 const FRAME = 83;
 const FRAMES = 9;
 /** Visible ink inside the goo's edge; the stroke is twice this and the clip hides the outer half. */
@@ -112,7 +113,7 @@ function frames(cx: number, cy: number, w = innerWidth, h = innerHeight, n = FRA
 	});
 }
 
-/** A Background3D rift opening at (cx, cy) in a w×h box: a lopsided nonagon, turning as it widens. */
+/** A VerseBackground rift opening at (cx, cy) in a w×h box: a lopsided nonagon, turning as it widens. */
 function rift(cx: number, cy: number, w: number, h: number, rim: number, n = 6): Shot[] {
 	const spin = Math.random() * Math.PI * 2;
 	const facets = Array.from({ length: 9 }, () => [
@@ -194,11 +195,13 @@ function follow(anim: Animation, svg: SVGSVGElement, shots: Shot[]) {
 	requestAnimationFrame(step);
 }
 
-async function spread([cx, cy]: Pt, update: () => unknown) {
+async function spread([cx, cy]: Pt, update: () => unknown, toggling = false) {
 	const root = document.documentElement;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const shots = reduce ? [] : frames(cx, cy);
-	const svg = gooRim(!root.classList.contains('dark'));
+	// Navigating keeps the theme; only the toggle into the ink theme bleeds red.
+	const toInk = toggling && root.classList.contains('dark');
+	const svg = toInk ? rim([[RIM * 2, '#d8231b']], '#15110e') : gooRim(!root.classList.contains('dark'));
 
 	running = true;
 	const vt = document.startViewTransition(async () => {
@@ -238,7 +241,7 @@ async function spread([cx, cy]: Pt, update: () => unknown) {
 export function symbioteToggle(from: HTMLElement) {
 	if (running) return;
 	if (!document.startViewTransition) return theme.toggle();
-	spread(centre(from), () => theme.toggle());
+	spread(centre(from), () => theme.toggle(), true);
 }
 
 /** For onNavigate: the next page oozes out of wherever the reader just clicked. */
@@ -269,7 +272,8 @@ export function ooze(node: Element, { from }: { from?: Element | null } = {}) {
 let queue: [HTMLElement, 'portal' | 'symbiote'][] = [];
 
 /**
- * Opens `el` out of a Background3D portal, or under goo crawling in from one side, on twos. The
+ * Opens `el` out of a VerseBackground portal, or under goo crawling in from one side, on twos. The
+ * ink theme has no portals, so there every block comes in under the ink.
  * rim is inked by a copy of the clip laid over the element in page coordinates, so it scrolls along.
  * A cascade starts several at once; they are measured together and inked together on the next
  * frame, since inserting a rim between two measurements forces a page-wide layout each time.
@@ -286,6 +290,8 @@ export function emerge(el: HTMLElement, from: 'portal' | 'symbiote') {
 }
 
 function measure(el: HTMLElement, from: 'portal' | 'symbiote') {
+	const dark = document.documentElement.classList.contains('dark');
+	if (!dark) from = 'symbiote';
 	const [w, h] = [el.offsetWidth, el.offsetHeight];
 	if (!w || !h) return;
 	// A full-width rim would bury chips and one-line headings.
@@ -300,8 +306,7 @@ function measure(el: HTMLElement, from: 'portal' | 'symbiote') {
 		from === 'portal'
 			? rift(l + cw / 2, t + ch / 2, w, h, 19 * s)
 			: frames(Math.random() < 0.5 ? l : l + cw, t + Math.random() * ch, w, h, 6, RIM * s);
-	const svg =
-		from === 'portal' ? riftRim(s) : gooRim(!document.documentElement.classList.contains('dark'), s);
+	const svg = from === 'portal' ? riftRim(s) : gooRim(!dark, s);
 	// Tilts turn about the centre, so the untilted box around it plus the same tilt lines the rim up.
 	const [cx, cy] = [b.left + b.width / 2, b.top + b.height / 2];
 	const { rotate, scale } = getComputedStyle(el);

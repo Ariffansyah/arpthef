@@ -1,5 +1,6 @@
 <script lang="ts">
-	import Background3D from '$lib/components/Background3D.svelte';
+	import InkBackground from '$lib/components/InkBackground.svelte';
+	import VerseBackground from '$lib/components/VerseBackground.svelte';
 	import GroqChat from '$lib/components/GroqChat.svelte';
 	import '../app.css';
 	import { dev } from '$app/environment';
@@ -220,39 +221,16 @@
 					</p>
 				</div>
 			</div>
-			<p
-				class="text-ink-faint [&_a]:hover:text-ink mx-auto mt-6 max-w-7xl text-center text-[11px] leading-relaxed md:text-left [&_a]:underline [&_a]:underline-offset-2"
-			>
-				3D models:
-				<a
-					href="https://sketchfab.com/3d-models/spider-gwen-across-the-spider-verse-297c91b697f7428ea634ab454a598219"
-					target="_blank"
-					rel="noopener noreferrer">Spider-Gwen - Across the Spider-Verse</a
-				>
-				by
-				<a href="https://sketchfab.com/kabiidev" target="_blank" rel="noopener noreferrer">Kabiidev</a>
-				and
-				<a
-					href="https://sketchfab.com/3d-models/fortnite-miles-morales-2eeed4f44ff64efda054b83325146842"
-					target="_blank"
-					rel="noopener noreferrer">Fortnite Miles Morales</a
-				>
-				by
-				<a href="https://sketchfab.com/sinner.chd" target="_blank" rel="noopener noreferrer"
-					>sinner.chd</a
-				>, licensed under
-				<a
-					href="https://creativecommons.org/licenses/by/4.0/"
-					target="_blank"
-					rel="noopener noreferrer">CC BY 4.0</a
-				>. Slimmed down and restyled as comic art.
-			</p>
 		</footer>
 	</main>
 </div>
 
 <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.95]">
-	<Background3D />
+	{#if $theme === 'dark'}
+		<VerseBackground />
+	{:else}
+		<InkBackground />
+	{/if}
 </div>
 
 <div class="halftone pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
@@ -331,26 +309,39 @@
 		}
 	}
 	.reading-scrim {
+		background: color-mix(in srgb, var(--surface) 45%, transparent);
+	}
+	:global(.dark) .reading-scrim {
 		background: color-mix(in srgb, var(--surface) 50%, transparent);
 	}
+	/* The torii's pillars are darker than anything in the comic, so the ink page lifts the paper
+	   round its text further. */
 	main {
+		text-shadow:
+			0 0 2px var(--surface),
+			0 0 6px var(--surface),
+			0 0 14px var(--surface);
+	}
+	:global(.dark) main {
 		text-shadow:
 			0 0 2px var(--surface),
 			0 0 8px color-mix(in srgb, var(--surface) 75%, transparent);
 	}
 
+	/* Washi fibre over the ink print; Ben-Day dots over the comic. */
 	.halftone {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .05' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 1.2 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+		opacity: 0.35;
+		mix-blend-mode: multiply;
+	}
+	:global(.dark) .halftone {
 		background-image: radial-gradient(
 			circle at center,
 			var(--edge-strong) 0.9px,
 			transparent 1.1px
 		);
 		background-size: 5px 5px;
-		opacity: 0.14;
-		mix-blend-mode: multiply;
 		mask-image: radial-gradient(125% 125% at 50% 45%, transparent 28%, black 100%);
-	}
-	:global(.dark) .halftone {
 		mix-blend-mode: screen;
 		opacity: 0.16;
 	}

@@ -6,15 +6,16 @@
 @custom-variant short (@media (width >= 64rem) and (height < 50rem));
 
 /*
- * Brand palette (exact hex codes — do not alter):
+ * Light is a sumi-e ink print, two inks on washi:
+ *   Paper  #F4F0E8   Ink  #15110E   Shu red  #B8141C
+ * Dark is the comic (exact hex codes — do not alter):
  *   Primary    #FFF5E1  Warm Cream   — CTA text, crisp highlights
  *   Secondary  #C80036  Crimson      — brand accents, CTA fill, active elements
  *   Tertiary   #FF6969  Soft Coral   — borders, secondary indicators, badges
- *   Quaternary #0C1844  Deep Navy    — primary text (light) / background (dark)
- *   Background #FAFAFC  Off-white    — page background (light)
+ *   Quaternary #0C1844  Deep Navy    — background
  *
  * Muted tiers and hover shades only mix these hexes, keeping WCAG AA in both modes.
- * The cyan/magenta plates come from DIMENSIONS in $lib/dimensions.ts.
+ * Dark's cyan/magenta plates match VerseBackground; light misprints in red alone.
  */
 
 /* Plate offset: --ca in em of the element's own font size, --ca-box in px. */
@@ -41,28 +42,39 @@
 	--color-edge: var(--edge);
 	--color-edge-strong: var(--edge-strong);
 	--color-edge-ink: var(--edge-ink);
-	--color-pop: #ff6969;
-	--color-on-pop: #0c1844;
-	--font-display: 'Bangers', 'Impact', sans-serif;
+	--color-pop: var(--pop);
+	--color-on-pop: var(--on-pop);
+	--font-display: var(--display);
 }
 
 :root {
-	--surface: #fafafc;
-	--card: #ffffff;
-	--ink: #0c1844;
-	--ink-muted: color-mix(in srgb, #0c1844 78%, #fafafc);
-	--ink-faint: color-mix(in srgb, #0c1844 60%, #fafafc);
-	--brand: #c80036;
-	--brand-hover: color-mix(in srgb, #c80036 80%, #0c1844);
-	--cta: #c80036;
-	--cta-ink: #fff5e1;
-	--edge: color-mix(in srgb, #ff6969 45%, transparent);
-	--edge-strong: #ff6969;
-	--edge-ink: #0c1844;
-	--shadow: #0c1844;
-	--plate-a: #00a9c0;
-	--plate-b: #e4007f;
-	--ca: 0.03;
+	--surface: #f4f0e8;
+	--card: #fbf8f2;
+	--ink: #15110e;
+	--ink-muted: color-mix(in srgb, #15110e 88%, #f4f0e8);
+	--ink-faint: color-mix(in srgb, #15110e 70%, #f4f0e8);
+	--brand: #b8141c;
+	--brand-hover: color-mix(in srgb, #b8141c 72%, #15110e);
+	--cta: #b8141c;
+	--cta-ink: #fbf8f2;
+	--edge: color-mix(in srgb, #15110e 22%, transparent);
+	--edge-strong: #15110e;
+	--edge-ink: #15110e;
+	--shadow: color-mix(in srgb, #15110e 30%, transparent);
+	--pop: #b8141c;
+	--on-pop: #fbf8f2;
+	--plate-a: transparent;
+	--plate-b: #d8231b;
+	--ca: 0.025;
+	/* Captions are hanko-red stamps here, cream narration boxes in the comic. */
+	--label: #b8141c;
+	--label-ink: #fbf8f2;
+	--note: #fbf8f2;
+	--note-ink: #15110e;
+	--label-edge: #15110e;
+	--title-edge: transparent;
+	--display: 'Kaisei Tokumin', serif;
+	--display-weight: 800;
 
 	color-scheme: light;
 	background-color: var(--surface);
@@ -84,19 +96,29 @@
 	--edge-strong: #ff6969;
 	--edge-ink: #fff5e1;
 	--shadow: #c80036;
+	--pop: #ff6969;
+	--on-pop: #0c1844;
 	--plate-a: #00e5ff;
 	--plate-b: #ff2d96;
+	--label: #fff5e1;
+	--label-ink: #0c1844;
+	--note: #fff5e1;
+	--note-ink: #0c1844;
+	--label-edge: #0c1844;
+	--title-edge: #0c1844;
+	--display: 'Bangers', 'Impact', sans-serif;
+	--display-weight: 400;
 
 	color-scheme: dark;
 	background-color: var(--surface);
 	color: var(--ink);
 }
 
-/* Bangers has one weight; stop the browser faking bold. */
+/* Each display face ships one weight; stop the browser faking bold. */
 .font-display {
 	font-synthesis: none;
 	letter-spacing: 0.03em;
-	font-weight: 400;
+	font-weight: var(--display-weight);
 }
 
 /* Plate shadows stay hidden under the panel until --ca-box pushes them out. */
@@ -132,7 +154,7 @@
 }
 @utility judul-komik {
 	color: var(--brand);
-	-webkit-text-stroke: 0.05em #0c1844;
+	-webkit-text-stroke: 0.05em var(--title-edge);
 	paint-order: stroke fill;
 	text-shadow:
 		calc(var(--ca) * -1em) 0 var(--plate-a),
@@ -148,9 +170,9 @@
 	display: inline-block;
 	width: fit-content;
 	rotate: -1.5deg;
-	border: 2.5px solid #0c1844;
-	background: #fff5e1;
-	color: #0c1844;
+	border: 2.5px solid var(--label-edge);
+	background: var(--label);
+	color: var(--label-ink);
 	padding: 0.25rem 0.75rem;
 	box-shadow:
 		calc(var(--ca-box) * -1) 0 0 var(--plate-a),
@@ -162,11 +184,11 @@
 	text-transform: uppercase;
 	text-shadow: none;
 }
-/* Narration box at paragraph size; same fixed cream as .narasi in both themes. */
+/* Narration box at paragraph size. */
 @utility kotak-narasi {
-	border: 2.5px solid #0c1844;
-	background: #fff5e1;
-	color: #0c1844;
+	border: 2.5px solid var(--label-edge);
+	background: var(--note);
+	color: var(--note-ink);
 	padding: 0.875rem 1.25rem;
 	box-shadow:
 		calc(var(--ca-box) * -1) 0 0 var(--plate-a),
@@ -215,7 +237,7 @@
 	outline-offset: 2px;
 }
 
-/* Motion steps on twos (83 ms) like Background3D. .visible and .reveal come from
+/* Motion steps on twos (83 ms) like the backgrounds. .visible and .reveal come from
    $lib/actions/intersect; blocks already on screen at hydration only get this shake. */
 .visible :is(.komik, .narasi, .judul-komik, .plates) {
 	animation: print-in 250ms steps(1) backwards;
@@ -327,7 +349,7 @@
 	stroke-linejoin: round;
 }
 
-/* Set on <html> by Background3D during its glitch frames. */
+/* Set on <html> by VerseBackground during its glitch frames. */
 :root[data-glitch] {
 	--ca-box: 3px;
 }
@@ -371,7 +393,7 @@
 }
 .markdown :where(h1, h2, h3, h4) {
 	font-family: var(--font-display);
-	font-weight: 400;
+	font-weight: var(--display-weight);
 	letter-spacing: 0.03em;
 }
 .markdown :where(pre) {
