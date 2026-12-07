@@ -3,13 +3,9 @@
 	<head>
 		<meta charset="utf-8" />
 		<script>
-			// Set the color theme before first paint to avoid a flash of the wrong mode. Light is the
-			// default; dark only when the visitor picked it.
+			// Only the dark comic theme ships; set before first paint so nothing flashes unstyled.
 			(function () {
-				try {
-					if (localStorage.getItem('theme') === 'dark')
-						document.documentElement.classList.add('dark');
-				} catch (e) {}
+				document.documentElement.classList.add('dark');
 				// Few cores, little memory or Save-Data: the backgrounds and app.css draw less.
 				var n = navigator;
 				if (
@@ -32,7 +28,7 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Bangers&family=Kaisei+Tokumin:wght@800&family=Fira+Code:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bangers&family=Shippori+Mincho+B1:wght@800&family=Fira+Code:wght@400;500;600;700&display=swap"
 			rel="stylesheet"
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

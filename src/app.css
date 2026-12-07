@@ -73,8 +73,12 @@
 	--note-ink: #15110e;
 	--label-edge: #15110e;
 	--title-edge: transparent;
-	--display: 'Kaisei Tokumin', serif;
+	--display: 'Shippori Mincho B1', serif;
 	--display-weight: 800;
+	/* Shippori's strokes already run wide; Bangers' tracking would double that width. */
+	--display-tracking: -0.015em;
+	/* Shippori reads bigger than Bangers at the same size; scaled down, the dock matches dark mode's width. */
+	--display-nav-scale: 0.8;
 
 	color-scheme: light;
 	background-color: var(--surface);
@@ -108,6 +112,8 @@
 	--title-edge: #0c1844;
 	--display: 'Bangers', 'Impact', sans-serif;
 	--display-weight: 400;
+	--display-tracking: 0.03em;
+	--display-nav-scale: 1;
 
 	color-scheme: dark;
 	background-color: var(--surface);
@@ -117,7 +123,7 @@
 /* Each display face ships one weight; stop the browser faking bold. */
 .font-display {
 	font-synthesis: none;
-	letter-spacing: 0.03em;
+	letter-spacing: var(--display-tracking);
 	font-weight: var(--display-weight);
 }
 
@@ -394,7 +400,7 @@
 .markdown :where(h1, h2, h3, h4) {
 	font-family: var(--font-display);
 	font-weight: var(--display-weight);
-	letter-spacing: 0.03em;
+	letter-spacing: var(--display-tracking);
 }
 .markdown :where(pre) {
 	border: 3px solid var(--edge-ink);

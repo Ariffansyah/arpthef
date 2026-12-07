@@ -105,7 +105,7 @@
 
 		const GLITCH = ['0,229,255', '255,45,150', '255,230,0', '140,90,255', '170,255,60'];
 
-		/* Plates add up on the dark page. Only mounted in the dark theme; the light one is InkBackground. */
+		/* Plates add up on the dark page. */
 		const P = {
 			web: '255,245,225',
 			ca1: '0,229,255',

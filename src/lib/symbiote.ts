@@ -1,7 +1,6 @@
 import { tick } from 'svelte';
 import { browser } from '$app/environment';
 import type { OnNavigate } from '@sveltejs/kit';
-import { theme } from '$lib/theme';
 import { PORTAL } from '$lib/dimensions';
 
 /**
@@ -195,13 +194,11 @@ function follow(anim: Animation, svg: SVGSVGElement, shots: Shot[]) {
 	requestAnimationFrame(step);
 }
 
-async function spread([cx, cy]: Pt, update: () => unknown, toggling = false) {
+async function spread([cx, cy]: Pt, update: () => unknown) {
 	const root = document.documentElement;
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const shots = reduce ? [] : frames(cx, cy);
-	// Navigating keeps the theme; only the toggle into the ink theme bleeds red.
-	const toInk = toggling && root.classList.contains('dark');
-	const svg = toInk ? rim([[RIM * 2, '#d8231b']], '#15110e') : gooRim(!root.classList.contains('dark'));
+	const svg = gooRim(!root.classList.contains('dark'));
 
 	running = true;
 	const vt = document.startViewTransition(async () => {
@@ -235,13 +232,6 @@ async function spread([cx, cy]: Pt, update: () => unknown, toggling = false) {
 	const anim = root.animate(clips(shots), { duration: FRAMES * FRAME, pseudoElement });
 	// The new page is a live snapshot, so redrawing the rim shows up inside the clip on the same frame.
 	follow(anim, svg, shots);
-}
-
-/** The theme flips inside goo that oozes out of the toggle. */
-export function symbioteToggle(from: HTMLElement) {
-	if (running) return;
-	if (!document.startViewTransition) return theme.toggle();
-	spread(centre(from), () => theme.toggle(), true);
 }
 
 /** For onNavigate: the next page oozes out of wherever the reader just clicked. */

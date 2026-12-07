@@ -1,5 +1,4 @@
 <script lang="ts">
-	import InkBackground from '$lib/components/InkBackground.svelte';
 	import VerseBackground from '$lib/components/VerseBackground.svelte';
 	import GroqChat from '$lib/components/GroqChat.svelte';
 	import '../app.css';
@@ -8,9 +7,8 @@
 	import { resolve } from '$app/paths';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { theme } from '$lib/theme';
 	import { lightboxImage, closeLightbox } from '$lib/lightbox';
-	import { ooze, symbioteNavigate, symbioteToggle } from '$lib/symbiote';
+	import { ooze, symbioteNavigate } from '$lib/symbiote';
 	import { crossfade } from 'svelte/transition';
 
 	// The active pill slides to the next link on twos instead of blinking between them.
@@ -114,8 +112,9 @@
 					{#each navLinks as link (link.name)}
 						<li>
 							<a
-								class="font-display relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-full text-xl active:translate-y-px md:h-9 md:min-w-9 md:px-3
+								class="font-display relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-full active:translate-y-px md:h-9 md:min-w-9 md:px-3
 								{isActive(link) ? 'text-on-pop' : 'text-ink hover:bg-pop/25'}"
+								style="font-size: calc(1.25rem * var(--display-nav-scale))"
 								href="{resolve(link.path)}{link.hash ?? ''}"
 								aria-label={link.name}
 								aria-current={isActive(link) ? 'location' : undefined}
@@ -137,28 +136,6 @@
 					{/each}
 				</ul>
 				<span class="bg-edge-ink h-6 w-0.5 rounded-full opacity-25" aria-hidden="true"></span>
-				<!-- Filled with the ink the goo will be, so the symbiote visibly comes out of this drop. -->
-				<button
-					type="button"
-					onclick={(e) => symbioteToggle(e.currentTarget)}
-					class="goo bg-ink text-surface flex h-10 w-10 items-center justify-center rounded-full active:translate-y-px md:h-9 md:w-9"
-					aria-label="Switch to {$theme === 'dark' ? 'light' : 'dark'} theme"
-				>
-					<!-- Drawn, not Font Awesome: its sun's pointed rays read as a settings cog at this size. -->
-					<svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
-						{#if $theme === 'dark'}
-							<circle cx="12" cy="12" r="4.5" />
-							<path
-								d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
-								stroke="currentColor"
-								stroke-width="2.5"
-								stroke-linecap="round"
-							/>
-						{:else}
-							<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z" />
-						{/if}
-					</svg>
-				</button>
 				<button
 					id="chat-toggle"
 					type="button"
@@ -226,11 +203,7 @@
 </div>
 
 <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.95]">
-	{#if $theme === 'dark'}
-		<VerseBackground />
-	{:else}
-		<InkBackground />
-	{/if}
+	<VerseBackground />
 </div>
 
 <div class="halftone pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
@@ -288,24 +261,6 @@
 	@keyframes bot-idle {
 		50% {
 			scale: 0.75;
-		}
-	}
-	/* The drop boils on hover, a taste of what the click lets loose. */
-	.goo:hover {
-		animation: ooze 333ms steps(1) infinite;
-	}
-	@keyframes ooze {
-		0% {
-			border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
-		}
-		25% {
-			border-radius: 58% 42% 45% 55% / 44% 58% 42% 56%;
-		}
-		50% {
-			border-radius: 42% 58% 54% 46% / 56% 46% 54% 44%;
-		}
-		75% {
-			border-radius: 54% 46% 40% 60% / 46% 54% 48% 52%;
 		}
 	}
 	.reading-scrim {
@@ -366,7 +321,6 @@
 			opacity: 0;
 			pointer-events: none;
 		}
-		.goo:hover,
 		.bot:not([aria-expanded='true']) i {
 			animation: none;
 		}

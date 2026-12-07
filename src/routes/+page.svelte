@@ -46,12 +46,12 @@
 	>
 		<div class="halo @container flex flex-col gap-3 short:gap-2 lg:col-start-1 lg:row-start-1 lg:self-start">
 			<h1
-				class="font-display plates text-[length:clamp(2.5rem,15cqw,4.5rem)] leading-[0.95] text-ink short:text-[length:clamp(2.5rem,12cqw,3.25rem)]"
+				class="font-display plates text-[length:clamp(2.75rem,17cqw,5.5rem)] leading-[0.95] text-ink short:text-[length:clamp(2.5rem,13cqw,3.75rem)]"
 			>
 				Mohammad<br /><span class="judul-komik">Ariffansyah</span>
 			</h1>
-			<p class="narasi w-fit">Software Engineer • Surabaya, ID</p>
-			<p class="leading-relaxed text-ink-muted">
+			<p class="narasi w-fit text-xs">Software Engineer • Surabaya, ID</p>
+			<p class="text-lg leading-relaxed text-ink-muted">
 				Full-stack web development and backend architecture.
 				<a
 					href={resolve('/about')}
@@ -63,9 +63,9 @@
 				<a
 					href={resolve('/assets/cv/cv-en.pdf')}
 					target="_blank"
-					class="tekan flex items-center gap-2 rounded-md bg-cta px-4 py-2 font-display text-xl text-cta-ink sm:px-5 sm:text-2xl [text-shadow:none] hover:bg-ink hover:text-surface"
+					class="tekan flex items-center gap-2 rounded-md bg-cta px-5 py-2.5 font-display text-2xl text-cta-ink sm:px-6 sm:py-3 sm:text-3xl [text-shadow:none] hover:bg-ink hover:text-surface"
 				>
-					<i class="fa-solid fa-file-arrow-down text-lg"></i> Download CV
+					<i class="fa-solid fa-file-arrow-down text-xl"></i> Download CV
 				</a>
 				{#each socials.slice(0, 2) as s (s.name)}
 					<a
