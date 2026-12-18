@@ -24,21 +24,11 @@
 	let scrollProgress = $state(0);
 	let activeHash = $state('');
 	let chatOpen = $state(false);
-	let tucked = $state(false);
-	let lastY = 0;
-	// A dock link's own smooth scroll shouldn't tuck the dock away from under the click.
-	let pinnedUntil = 0;
 
 	function onScroll() {
 		const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
 		const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
 		scrollProgress = scrollHeight > 0 ? Math.min(scrollTop / scrollHeight, 1) : 0;
-		// Tucked while reading down the page; scrolling back up, the top, or the end bring it back.
-		const delta = scrollTop - lastY;
-		if (scrollTop < 120 || scrollTop > scrollHeight - 80) tucked = false;
-		else if (delta > 8 && performance.now() > pinnedUntil) tucked = true;
-		else if (delta < -8) tucked = false;
-		if (Math.abs(delta) > 8) lastY = scrollTop;
 		// The last section whose top has passed 40% of the viewport is the one being read.
 		activeHash =
 			page.url.pathname === '/'
@@ -103,14 +93,8 @@
 	<!-- Centred with margins, not translate: app.css's glitch frames overwrite translate on .komik.
 	     The wrapper also anchors the chat panel to the dock's right end, where its toggle sits. -->
 	<div class="dock-wrap pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto w-fit">
-		<!-- Holds the dock's spot while it's tucked away, so hovering there brings it back. -->
-		<div class="dock-sensor" aria-hidden="true"></div>
 		<GroqChat bind:open={chatOpen} />
-		<nav
-			class="dock komik pointer-events-auto relative isolate rounded-lg"
-			class:tucked={tucked && !chatOpen}
-			aria-label="Main"
-		>
+		<nav class="dock komik pointer-events-auto relative isolate rounded-lg" aria-label="Main">
 			<div class="flex items-center gap-1 p-1.5 pb-3 md:gap-2">
 				<ul class="flex items-center md:gap-1">
 					{#each navLinks as link (link.name)}
@@ -122,7 +106,6 @@
 								href="{resolve(link.path)}{link.hash ?? ''}"
 								aria-label={link.name}
 								aria-current={isActive(link) ? 'location' : undefined}
-								onclick={() => (pinnedUntil = performance.now() + 1200)}
 							>
 								<!-- Behind the label via the dock's own stacking context, so a sliding pill never covers a neighbour. -->
 								{#if isActive(link)}
@@ -248,22 +231,6 @@
 		background:
 			radial-gradient(circle, rgb(255 105 105 / 0.18) 1px, transparent 1.5px) 0 0 / 7px 7px,
 			var(--surface);
-		transition: transform 250ms steps(3);
-	}
-	/* transform, not translate, so the glitch frames' translate can't pull it back on screen.
-	   Hovering its spot or focusing inside brings it back; the delay keeps a brushing cursor
-	   from snapping it away. */
-	.dock-wrap:not(:hover) .dock.tucked:not(:focus-within) {
-		transform: translateY(calc(100% + 2rem));
-		transition-delay: 250ms;
-	}
-	/* Down to the screen edge, and only live while tucked so it never blocks the page otherwise. */
-	.dock-sensor {
-		position: absolute;
-		inset: 0 0 -1rem;
-	}
-	.dock-wrap:has(.tucked) .dock-sensor {
-		pointer-events: auto;
 	}
 	/* Idles like the old floating button did, on twos. */
 	.bot:not([aria-expanded='true']) i {
@@ -324,14 +291,6 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.dock {
-			transition: opacity 150ms;
-		}
-		.dock-wrap:not(:hover) .dock.tucked:not(:focus-within) {
-			transform: none;
-			opacity: 0;
-			pointer-events: none;
-		}
 		.bot:not([aria-expanded='true']) i {
 			animation: none;
 		}
