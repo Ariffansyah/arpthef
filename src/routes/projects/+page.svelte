@@ -23,26 +23,23 @@
 	<link rel="canonical" href="https://arpthef.my.id/projects" />
 </svelte:head>
 
-<section class="relative z-10 mx-auto w-full max-w-7xl px-6 py-12 lg:px-10 lg:py-24">
-	<div
-		class="@container mb-20 flex flex-col gap-4"
-		use:intersect
-	>
-		<h1
-			class="font-display plates text-[length:clamp(3rem,15cqw,9rem)] leading-[0.95] text-ink"
-		>
+<section class="relative z-10 mx-auto w-full max-w-7xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24">
+	<div class="@container mb-12 flex flex-col gap-4 lg:mb-20" use:intersect>
+		<h1 class="font-display plates text-ink text-[length:clamp(3rem,15cqw,9rem)] leading-[0.95]">
 			Code &<br /><span class="judul-komik">Contributions</span>
 		</h1>
-		<p class="narasi">Selected developments and open source works</p>
 	</div>
 
 	<div class="w-full">
-		<div class="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 xl:grid-cols-3" role="presentation">
+		<div
+			class="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:gap-y-16 xl:grid-cols-3"
+			role="presentation"
+		>
 			{#each data.projects as project (project.id)}
 				<div class="project-card group flex flex-col gap-6" role="presentation" use:intersect>
 					<a
 						href={resolve('/projects/[slug]', { slug: project.slug })}
-						class="komik relative aspect-4/5 overflow-hidden rounded-md bg-card transition-transform duration-150 group-hover:-translate-y-1 group-hover:-rotate-1"
+						class="komik bg-card relative aspect-video overflow-hidden rounded-md transition-transform duration-150 group-hover:-translate-y-1 group-hover:-rotate-1 md:aspect-4/3"
 					>
 						<img
 							src={project.images[0] ?? '/assets/placeholder.webp'}
@@ -52,10 +49,10 @@
 						/>
 
 						<div
-							class="absolute top-4 left-4 flex gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+							class="absolute right-3 bottom-3 left-3 flex flex-wrap gap-2 transition-opacity duration-300 group-hover:opacity-100 pointer-fine:opacity-0"
 						>
 							{#each project.technologies as tech (tech.name)}
-								<div class="rounded-sm border-2 border-edge-ink bg-card p-1">
+								<div class="border-edge-ink bg-card rounded-sm border-2 p-1">
 									<img src={tech.icon} alt={tech.name} class="h-4 w-4" title={tech.name} />
 								</div>
 							{/each}
@@ -65,22 +62,22 @@
 					<div class="flex flex-col gap-3">
 						<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 							<h2
-								class="font-display text-3xl wrap-anywhere text-ink transition-colors group-hover:text-brand"
+								class="font-display text-ink group-hover:text-brand text-3xl wrap-anywhere transition-colors"
 							>
 								{project.name}
 							</h2>
-							<span class="text-[10px] font-bold tracking-widest text-ink-faint uppercase"
+							<span class="text-ink-faint text-[10px] font-bold tracking-widest uppercase"
 								>/ Project</span
 							>
 						</div>
 
-						<p class="line-clamp-3 text-sm leading-relaxed text-ink-muted">
+						<p class="text-ink-muted line-clamp-3 text-sm leading-relaxed">
 							{project.description}
 						</p>
 
 						<a
 							href={resolve('/projects/[slug]', { slug: project.slug })}
-							class="tekan mt-2 w-fit rounded-md bg-card px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
+							class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop mt-2 w-fit rounded-md px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] uppercase"
 						>
 							View Details
 						</a>
@@ -90,14 +87,16 @@
 		</div>
 	</div>
 
-	<div class="mt-24 py-24 text-center">
+	<div class="mt-12 py-12 text-center lg:mt-24 lg:py-24">
 		<a
 			href="{resolve('/')}#contact"
-			class="balon group inline-flex items-center gap-6 bg-card px-8 py-6 text-left transition-transform hover:-rotate-1 lg:px-12 lg:py-8"
+			class="balon group bg-card inline-flex items-center gap-4 px-5 py-5 text-left transition-transform hover:-rotate-1 sm:gap-6 sm:px-8 sm:py-6 lg:px-12 lg:py-8"
 		>
-			<span class="judul-komik font-display text-5xl lg:text-7xl">Have a project in mind?</span>
+			<span class="judul-komik font-display text-4xl sm:text-5xl lg:text-7xl"
+				>Have a project in mind?</span
+			>
 			<i
-				class="fa-solid fa-arrow-right text-3xl text-ink transition-transform group-hover:translate-x-2 lg:text-5xl"
+				class="fa-solid fa-arrow-right text-ink text-3xl transition-transform group-hover:translate-x-2 lg:text-5xl"
 				aria-hidden="true"
 			></i>
 		</a>

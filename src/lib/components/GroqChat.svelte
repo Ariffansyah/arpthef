@@ -42,7 +42,7 @@
 			const res = await fetch('/api/chat', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ messages: messages.filter(m => m.role === 'user') })
+				body: JSON.stringify({ messages: messages.filter((m) => m.role === 'user') })
 			});
 			const data = await res.json();
 			messages = [...messages, { role: 'assistant', content: data.reply || 'no response' }];
@@ -74,27 +74,27 @@
 		style="height: min(32rem, calc(100dvh - 8rem))"
 		transition:ooze={{ from: document.getElementById('chat-toggle') }}
 	>
-		<div class="balon balon-kanan flex h-full flex-col bg-card shadow-[5px_5px_0_var(--shadow)]">
-			<div class="flex items-center gap-3 border-b-3 border-edge-ink px-4 py-3">
-				<div class="komik flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-cta">
-					<i class="fa-solid fa-robot text-lg text-cta-ink"></i>
+		<div class="balon balon-kanan bg-card flex h-full flex-col shadow-[5px_5px_0_var(--shadow)]">
+			<div class="border-edge-ink flex items-center gap-3 border-b-3 px-4 py-3">
+				<div class="komik bg-cta flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
+					<i class="fa-solid fa-robot text-cta-ink text-lg"></i>
 				</div>
 				<div class="min-w-0 flex-1">
-					<h2 class="font-display text-2xl leading-none text-ink">Chat w/ arp AI</h2>
-					<p class="mt-1 text-[10px] font-bold tracking-wider text-ink-faint">
+					<h2 class="font-display text-ink text-2xl leading-none">Chat w/ arp AI</h2>
+					<p class="text-ink-faint mt-1 text-[10px] font-bold tracking-wider">
 						powered by Groq — ask me anything about arp
 					</p>
 				</div>
 				<button
 					onclick={close}
 					aria-label="Close chat"
-					class="tekan flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-card text-ink hover:bg-pop hover:text-on-pop"
+					class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
 				>
 					<i class="fa-solid fa-xmark"></i>
 				</button>
 			</div>
 
-			<div class="chat-page flex flex-1 flex-col gap-6 overflow-y-auto bg-surface px-4 pt-4 pb-6">
+			<div class="chat-page bg-surface flex flex-1 flex-col gap-6 overflow-y-auto px-4 pt-4 pb-6">
 				{#each messages as msg, i (i)}
 					{@const isUser = msg.role === 'user'}
 					<div
@@ -112,17 +112,24 @@
 				{/each}
 				{#if loading}
 					<div class="flex justify-start">
-						<div class="balon flex gap-2 bg-card px-4 py-3">
-							<span class="h-2 w-2 animate-bounce rounded-full bg-brand" style="animation-delay:0ms"></span>
-							<span class="h-2 w-2 animate-bounce rounded-full bg-brand/70" style="animation-delay:150ms"></span>
-							<span class="h-2 w-2 animate-bounce rounded-full bg-brand/40" style="animation-delay:300ms"></span>
+						<div class="balon bg-card flex gap-2 px-4 py-3">
+							<span class="bg-brand h-2 w-2 animate-bounce rounded-full" style="animation-delay:0ms"
+							></span>
+							<span
+								class="bg-brand/70 h-2 w-2 animate-bounce rounded-full"
+								style="animation-delay:150ms"
+							></span>
+							<span
+								class="bg-brand/40 h-2 w-2 animate-bounce rounded-full"
+								style="animation-delay:300ms"
+							></span>
 						</div>
 					</div>
 				{/if}
 				<div bind:this={chatEnd}></div>
 			</div>
 
-			<div class="border-t-3 border-edge-ink p-3">
+			<div class="border-edge-ink border-t-3 p-3">
 				<div class="flex gap-3">
 					<input
 						bind:this={inputEl}
@@ -130,13 +137,13 @@
 						onkeydown={keydown}
 						placeholder="ask about arp..."
 						aria-label="Message"
-						class="min-w-0 flex-1 rounded-md border-2 border-edge-ink bg-surface px-4 py-3 text-sm text-ink outline-none placeholder:text-ink-faint transition-all focus:border-brand"
+						class="border-edge-ink bg-surface text-ink placeholder:text-ink-faint focus:border-brand min-w-0 flex-1 rounded-md border-2 px-4 py-3 text-base transition-all outline-none sm:text-sm"
 					/>
 					<button
 						onclick={send}
 						disabled={loading || !input.trim()}
 						aria-label="Send message"
-						class="tekan flex h-11 w-11 items-center justify-center rounded-md bg-cta text-cta-ink hover:bg-ink hover:text-surface disabled:opacity-40"
+						class="tekan bg-cta text-cta-ink hover:bg-ink hover:text-surface flex h-11 w-11 items-center justify-center rounded-md disabled:opacity-40"
 					>
 						<i class="fa-solid fa-arrow-up"></i>
 					</button>
@@ -145,7 +152,6 @@
 		</div>
 	</div>
 {/if}
-
 
 <style>
 	.chat-page {

@@ -45,22 +45,25 @@
 	<link rel="canonical" href="https://arpthef.my.id/about" />
 </svelte:head>
 
-<section class="relative z-10 mx-auto w-full max-w-7xl px-6 py-12 lg:px-10 lg:py-24">
-	<div class="mb-24 flex flex-col gap-4">
-		<h1 class="font-display plates text-7xl leading-[0.95] text-ink lg:text-9xl">
+<section class="relative z-10 mx-auto w-full max-w-7xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24">
+	<div class="mb-12 flex flex-col gap-4 lg:mb-24">
+		<h1 class="font-display plates text-ink text-7xl leading-[0.95] lg:text-9xl">
 			About<br /><span class="judul-komik">Me</span>
 		</h1>
-		<p class="narasi">The story so far</p>
 	</div>
 
-	<div class="grid grid-cols-1 gap-20 xl:grid-cols-2">
+	<div class="grid grid-cols-1 gap-12 lg:gap-20 xl:grid-cols-2">
 		<div class="flex flex-col gap-10">
 			<div class="flex flex-col gap-6" use:intersect>
-				<p class="kotak-narasi w-fit max-w-xl -rotate-1 text-lg leading-relaxed font-medium md:text-xl">
-					I am an undergraduate student primarily focused on <span class="bg-pop px-1 text-on-pop box-decoration-clone">backend development</span>, building the invisible engines that power the web.
+				<p
+					class="kotak-narasi w-fit max-w-xl -rotate-1 text-lg leading-relaxed font-medium md:text-xl"
+				>
+					I am an undergraduate student primarily focused on <span
+						class="bg-pop text-on-pop box-decoration-clone px-1">backend development</span
+					>, building the invisible engines that power the web.
 				</p>
 
-				<div class="flex flex-col gap-6 leading-relaxed text-ink-muted">
+				<div class="text-ink-muted flex flex-col gap-6 leading-relaxed">
 					<p>
 						My journey began in elementary school, but it wasn't until my final year of high school
 						that I realized programming was my calling. Inspired by my brother and the online tech
@@ -71,7 +74,7 @@
 						<div
 							in:bioAnimation={{ duration: 400 }}
 							out:bioAnimation={{ duration: 400 }}
-							class="komik flex flex-col gap-6 rounded-md bg-card p-6"
+							class="komik bg-card flex flex-col gap-6 rounded-md p-6"
 						>
 							<p>
 								In high school, I reached the provincial level of the National Science Olympiad (IT
@@ -89,7 +92,7 @@
 
 					<button
 						on:click={toggleBio}
-						class="tekan w-fit rounded-md bg-card px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
+						class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop w-fit rounded-md px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] uppercase"
 					>
 						{isBioExpanded ? '[-] Read Less' : '[+] Read Full Story'}
 					</button>
@@ -98,7 +101,7 @@
 
 			<a
 				href="{resolve('/')}#contact"
-				class="tekan w-fit rounded-md bg-cta px-5 py-2 font-display text-2xl text-cta-ink [text-shadow:none] hover:bg-ink hover:text-surface"
+				class="tekan bg-cta font-display text-cta-ink hover:bg-ink hover:text-surface w-fit rounded-md px-5 py-2 text-2xl [text-shadow:none]"
 			>
 				Get in touch
 			</a>

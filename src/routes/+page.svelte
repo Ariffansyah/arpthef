@@ -6,9 +6,21 @@
 
 	let { data } = $props();
 
-	const byCategory = (c: string) => data.experiences.filter((e) => e.category === c);
-	let workExperiences = $derived(byCategory('work'));
-	let achievementItems = $derived(byCategory('achievement'));
+	// Already in backstage sort order, so the lowest numbers are what show here.
+	const top = (c: string, n: number) =>
+		data.experiences.filter((e) => e.category === c).slice(0, n);
+	let highlights = $derived([...top('achievement', 2), ...top('work', 1)]);
+
+	let awards = $derived(data.experiences.filter((e) => e.category === 'achievement'));
+	let facts = $derived([
+		{ label: `${data.projectCount} projects`, icon: 'fa-code', href: resolve('/projects') },
+		{ label: `${awards.length} awards`, icon: 'fa-trophy', href: '#experience' },
+		{
+			label: `${awards.filter((e) => e.title.startsWith('Gold')).length} gold medals`,
+			icon: 'fa-medal',
+			href: '#experience'
+		}
+	]);
 
 	const socials = [
 		{ name: 'GitHub', url: 'https://github.com/Ariffansyah', icon: 'fa-github' },
@@ -36,151 +48,164 @@
 	<link rel="canonical" href="https://arpthef.my.id/" />
 </svelte:head>
 
-<section class="relative z-10 mx-auto w-full max-w-[96rem] px-6 py-10 short:pt-6 lg:px-10 xl:px-20">
-	<!-- The first screen previews every section, so a recruiter gets the whole picture without scrolling.
-	     short: tightens it on laptop-height screens so the dock never covers the bottom row. -->
+<section class="short:pt-6 relative z-10 mx-auto w-full max-w-[96rem] px-6 py-10 lg:px-10 xl:px-20">
+	<!-- One message on the left, proof on the right. short: keeps laptop-height screens clear of the dock. -->
 	<div
 		id="arpthef"
-		class="mb-32 grid grid-cols-1 gap-8 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:content-center lg:gap-x-16 lg:gap-y-12 xl:gap-x-24 short:gap-y-6"
+		class="short:gap-x-12 mb-20 grid min-h-[calc(100svh-9rem)] grid-cols-1 content-center gap-12 lg:mb-32 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-x-16 xl:gap-x-24"
 		use:intersect
 	>
-		<div class="halo @container flex flex-col gap-3 short:gap-2 lg:col-start-1 lg:row-start-1 lg:self-start">
+		<div class="halo short:gap-4 @container flex min-w-0 flex-col items-start gap-5">
+			<p class="narasi text-xs max-sm:tracking-wider">Software Engineer • Surabaya, ID</p>
 			<h1
-				class="font-display plates text-[length:clamp(2.75rem,17cqw,5.5rem)] leading-[0.95] text-ink short:text-[length:clamp(2.5rem,13cqw,3.75rem)]"
+				class="font-display plates text-ink short:text-[length:clamp(3rem,15cqw,5.5rem)] text-[length:clamp(3rem,18cqw,7rem)] leading-[0.95]"
 			>
 				Mohammad<br /><span class="judul-komik">Ariffansyah</span>
 			</h1>
-			<p class="narasi w-fit text-xs">Software Engineer • Surabaya, ID</p>
-			<p class="text-lg leading-relaxed text-ink-muted">
-				Full-stack web development and backend architecture.
-				<a
-					href={resolve('/about')}
-					class="font-bold whitespace-nowrap text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand"
+			<p class="kotak-narasi short:text-xs max-w-lg -rotate-1 text-sm leading-relaxed font-medium">
+				Informatics Engineering student at State University of Surabaya. I build full-stack web apps
+				and backends with TypeScript and Go, and I'm open to new opportunities.
+				<a href={resolve('/about')} class="font-bold whitespace-nowrap underline underline-offset-4"
 					>More about me →</a
 				>
 			</p>
-			<div class="flex flex-wrap items-center gap-3 pt-2">
+			<ul class="flex flex-wrap gap-2">
+				{#each facts as fact (fact.icon)}
+					<li>
+						<a
+							href={fact.href}
+							class="border-edge bg-card text-ink hover:bg-pop hover:text-on-pop flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"
+						>
+							<i class="fa-solid {fact.icon}"></i>{fact.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<div class="flex w-full flex-wrap items-center gap-3">
 				<a
 					href={resolve('/assets/cv/cv-en.pdf')}
 					target="_blank"
-					class="tekan flex items-center gap-2 rounded-md bg-cta px-5 py-2.5 font-display text-2xl text-cta-ink sm:px-6 sm:py-3 sm:text-3xl [text-shadow:none] hover:bg-ink hover:text-surface"
+					class="tekan bg-cta font-display text-cta-ink hover:bg-ink hover:text-surface flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-2xl [text-shadow:none] sm:w-auto"
 				>
-					<i class="fa-solid fa-file-arrow-down text-xl"></i> Download CV
+					<i class="fa-solid fa-file-arrow-down text-lg"></i> Download CV
+				</a>
+				<a
+					href={resolve('/projects')}
+					class="tekan bg-card font-display text-ink hover:bg-pop hover:text-on-pop flex h-12 flex-1 items-center justify-center rounded-md px-3 text-xl whitespace-nowrap sm:flex-none sm:px-6 sm:text-2xl"
+				>
+					View Projects
 				</a>
 				{#each socials.slice(0, 2) as s (s.name)}
 					<a
 						href={s.url}
 						target="_blank"
-						class="tekan flex h-11 w-11 items-center justify-center rounded-md bg-card text-ink hover:bg-pop hover:text-on-pop"
+						rel="noopener noreferrer"
+						class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop flex h-12 w-12 items-center justify-center rounded-md"
 						aria-label={s.name}><i class="fa-brands {s.icon} fa-lg"></i></a
 					>
 				{/each}
 			</div>
 		</div>
 
-		<div class="halo flex flex-col gap-3 lg:col-start-2 lg:row-start-1 lg:self-start">
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h2 class="narasi w-fit">Latest Projects</h2>
-				<a
-					href={resolve('/projects')}
-					class="tekan rounded-md bg-card px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
-					>All projects →</a
-				>
-			</div>
-			<ul class="flex flex-col">
-				{#each data.projects as project (project.id)}
-					<li class="border-b-2 border-edge last:border-b-0">
-						<a
-							href={resolve('/projects/[slug]', { slug: project.slug })}
-							class="group flex items-center justify-between gap-4 py-2.5 short:py-1.5"
-						>
-							<span class="font-display text-2xl text-ink transition-colors group-hover:text-brand"
-								>{project.name}</span
-							>
-							<span class="flex shrink-0 gap-1.5">
-								{#each project.technologies.slice(0, 3) as tech (tech.name)}
-									<img src={tech.icon} alt={tech.name} title={tech.name} class="h-4 w-4 dark:brightness-200" />
-								{/each}
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div class="halo flex flex-col gap-3 lg:col-start-1 lg:row-start-2 lg:self-start">
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h2 class="narasi w-fit">Experience & Awards</h2>
-				<a
-					href="#experience"
-					class="tekan rounded-md bg-card px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
-					>Full background ↓</a
-				>
-			</div>
-			<ul class="flex flex-col">
-				{#each [...workExperiences.slice(0, 2), ...achievementItems.slice(0, 2)] as exp (exp.id)}
-					{@const award = exp.category === 'achievement'}
-					<li class="flex items-start gap-3 border-b-2 border-edge py-1.5 short:py-1 last:border-b-0">
-						<span class="mt-1 w-4 shrink-0 text-center text-brand">
-							<i class="fa-solid {award ? 'fa-trophy' : 'fa-briefcase'}"></i>
-						</span>
-						<span class="flex min-w-0 flex-col">
-							<span class="font-display truncate text-xl text-ink">
-								{award ? `${exp.title} · ${exp.name}` : exp.title}
-							</span>
-							<span class="truncate text-[11px] font-bold tracking-wider text-ink-faint uppercase">
-								{award ? exp.date : `${exp.name} · ${exp.date}`}
-							</span>
-						</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div class="halo flex flex-col gap-4 lg:col-start-2 lg:row-start-2 lg:self-start">
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h2 class="narasi w-fit">Stack & Contact</h2>
-				<a
-					href="#contact"
-					class="tekan rounded-md bg-card px-3 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
-					>All contacts ↓</a
-				>
-			</div>
-			<ul class="flex flex-wrap gap-2">
-				{#each technologies as tech (tech.name)}
-					<li
-						class="flex items-center gap-1.5 rounded-md border-2 border-edge-ink bg-card px-2 py-1 text-[10px] font-bold tracking-widest text-ink uppercase"
+		<div class="komik bg-surface/85 short:gap-3 flex min-w-0 flex-col gap-5 rounded-md p-5 sm:p-6">
+			<div class="flex flex-col gap-2">
+				<div class="flex flex-wrap items-center justify-between gap-3">
+					<h2 class="narasi">Latest Projects</h2>
+					<a
+						href={resolve('/projects')}
+						class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop rounded-md px-3 py-2 text-[11px] font-bold tracking-[0.2em] uppercase"
+						>All →</a
 					>
-						<img src={tech.icon} alt="" class="h-3.5 w-3.5 dark:brightness-200" />{tech.name}
-					</li>
-				{/each}
-			</ul>
-			<a
-				href="mailto:{EMAIL}"
-				class="flex items-center gap-2 border-t-2 border-edge pt-3 font-bold wrap-anywhere text-ink underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand"
-			>
-				<i class="fa-regular fa-envelope"></i>{EMAIL}
-			</a>
+				</div>
+				<ul class="flex flex-col">
+					{#each data.projects as project (project.id)}
+						<li class="border-edge border-b last:border-b-0">
+							<a
+								href={resolve('/projects/[slug]', { slug: project.slug })}
+								class="group short:py-1.5 flex items-center gap-3 py-2.5"
+							>
+								<img
+									src={project.images[0] ?? '/assets/placeholder.webp'}
+									alt=""
+									class="border-edge-ink short:w-14 aspect-video w-16 shrink-0 rounded-sm border-2 object-cover sm:w-20"
+								/>
+								<span
+									class="font-display text-ink group-hover:text-brand min-w-0 flex-1 text-xl transition-colors sm:text-2xl"
+									>{project.name}</span
+								>
+								<span class="hidden shrink-0 gap-2 sm:flex">
+									{#each project.technologies.slice(0, 3) as tech (tech.name)}
+										<img
+											src={tech.icon}
+											alt={tech.name}
+											title={tech.name}
+											class="h-4 w-4 dark:brightness-200"
+										/>
+									{/each}
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
+
+			<div class="border-edge-ink short:pt-3 flex flex-col gap-2 border-t-3 pt-4">
+				<div class="flex flex-wrap items-center justify-between gap-3">
+					<h2 class="narasi">Highlights</h2>
+					<a
+						href="#experience"
+						class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop rounded-md px-3 py-2 text-[11px] font-bold tracking-[0.2em] uppercase"
+						>More ↓</a
+					>
+				</div>
+				<ul class="short:gap-2 flex flex-col gap-3 pt-1">
+					{#each highlights as exp (exp.id)}
+						{@const award = exp.category === 'achievement'}
+						<li class="flex items-start gap-3">
+							<span class="text-brand mt-0.5 w-4 shrink-0 text-center">
+								<i class="fa-solid {award ? 'fa-trophy' : 'fa-briefcase'}"></i>
+							</span>
+							<span class="flex min-w-0 flex-1 flex-col">
+								<span class="flex items-baseline justify-between gap-3">
+									<span class="text-ink line-clamp-1 text-sm font-bold"
+										>{award ? exp.title : exp.title.split(' — ')[0]}</span
+									>
+									<span class="text-ink-faint shrink-0 text-xs"
+										>{exp.date.split(/ [-–] /).at(-1)}</span
+									>
+								</span>
+								<span class="text-ink-muted line-clamp-1 text-xs">{exp.name}</span>
+							</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		</div>
+
+		<ul class="halo short:gap-1.5 flex flex-wrap gap-2 lg:col-span-2" aria-label="Tech stack">
+			{#each technologies as tech (tech.name)}
+				<li
+					class="border-edge bg-card text-ink flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[10px] font-bold tracking-widest uppercase"
+				>
+					<img src={tech.icon} alt="" class="h-3.5 w-3.5 dark:brightness-200" />{tech.name}
+				</li>
+			{/each}
+		</ul>
 	</div>
 
-	<div id="experience" class="mb-32" use:intersect>
-		<h2 class="font-display plates mb-8 text-6xl leading-[0.95] text-ink lg:text-7xl">
+	<div id="experience" class="mb-20 lg:mb-32" use:intersect>
+		<h2 class="font-display plates text-ink mb-8 text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
 			Experience
 		</h2>
 		<ExperienceTabs experiences={data.experiences} class="grid grid-cols-1 gap-6 lg:grid-cols-3" />
 	</div>
 
-	<div
-		id="projects"
-		class="splash komik mb-32 rounded-md p-6 md:p-8"
-		use:intersect
-	>
+	<div id="projects" class="splash komik mb-20 rounded-md p-4 sm:p-6 md:p-8 lg:mb-32" use:intersect>
 		<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
 			<h2 class="splash-title font-display text-5xl leading-none 2xl:text-6xl">Latest Projects</h2>
 			<a
 				href={resolve('/projects')}
-				class="tekan rounded-md bg-card px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-ink uppercase hover:bg-pop hover:text-on-pop"
+				class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop rounded-md px-4 py-2 text-[11px] font-bold tracking-[0.2em] uppercase"
 				>View All →</a
 			>
 		</div>
@@ -188,10 +213,10 @@
 			{#each data.projects as project (project.id)}
 				<a
 					href={resolve('/projects/[slug]', { slug: project.slug })}
-					class="project-card komik group flex flex-col overflow-hidden rounded-md bg-card transition-transform duration-150 hover:-translate-y-1 hover:-rotate-1 sm:flex-row"
+					class="project-card komik group bg-card flex flex-col overflow-hidden rounded-md transition-transform duration-150 hover:-translate-y-1 hover:-rotate-1 sm:flex-row"
 				>
 					<div
-						class="relative aspect-video shrink-0 overflow-hidden border-b-3 border-edge-ink sm:aspect-auto sm:w-2/5 sm:border-r-3 sm:border-b-0"
+						class="border-edge-ink relative aspect-video shrink-0 overflow-hidden border-b-3 sm:aspect-auto sm:w-2/5 sm:border-r-3 sm:border-b-0"
 					>
 						<img
 							src={project.images[0]}
@@ -201,10 +226,10 @@
 						/>
 					</div>
 					<div class="flex flex-1 flex-col gap-1.5 p-4">
-						<h3 class="font-display text-2xl text-ink transition-colors group-hover:text-brand">
+						<h3 class="font-display text-ink group-hover:text-brand text-2xl transition-colors">
 							{project.name}
 						</h3>
-						<p class="line-clamp-3 text-sm leading-relaxed text-ink-muted">
+						<p class="text-ink-muted line-clamp-3 text-sm leading-relaxed">
 							{project.description}
 						</p>
 						{#if project.technologies?.length}
@@ -220,24 +245,22 @@
 		</div>
 	</div>
 
-	<div
-		id="contact"
-		class="grid grid-cols-1 gap-16 xl:grid-cols-2"
-		use:intersect
-	>
+	<div id="contact" class="grid grid-cols-1 gap-10 lg:gap-16 xl:grid-cols-2" use:intersect>
 		<div class="flex flex-col gap-8">
-			<h2 class="font-display plates text-7xl leading-none text-ink lg:text-8xl">
+			<h2 class="font-display plates text-ink text-6xl leading-none sm:text-7xl lg:text-8xl">
 				Get in<br /><span class="judul-komik">Touch</span>
 			</h2>
-			<p class="kotak-narasi w-fit max-w-xl -rotate-1 text-lg leading-relaxed font-medium md:text-xl">
+			<p
+				class="kotak-narasi w-fit max-w-xl -rotate-1 text-lg leading-relaxed font-medium md:text-xl"
+			>
 				Feel free to reach out for inquiries, collaborations, or just to say hello. I am always open
-				to <span class="bg-pop px-1 text-on-pop box-decoration-clone">new opportunities</span> and discussions.
+				to <span class="bg-pop text-on-pop box-decoration-clone px-1">new opportunities</span> and discussions.
 			</p>
-			<div class="komik flex w-fit max-w-full flex-col gap-3 rounded-md bg-card p-6">
+			<div class="komik bg-card flex w-fit max-w-full flex-col gap-3 rounded-md p-4 sm:p-6">
 				<p class="narasi">Email Me</p>
 				<a
 					href="mailto:{EMAIL}"
-					class="text-xl font-bold wrap-anywhere text-ink underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand md:text-2xl"
+					class="text-ink decoration-brand hover:text-brand text-base font-bold wrap-anywhere underline decoration-2 underline-offset-4 transition-colors sm:text-xl md:text-2xl"
 				>
 					{EMAIL}
 				</a>

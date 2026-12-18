@@ -78,14 +78,18 @@
 	});
 
 	// About and Projects have their own pages; Experience and Contact live on the home page.
-	const navLinks: { name: string; path: '/' | '/about' | '/projects'; hash?: string; icon: string }[] =
-		[
-			{ name: 'Home', path: '/', icon: 'fa-house' },
-			{ name: 'About', path: '/about', icon: 'fa-user' },
-			{ name: 'Experience', path: '/', hash: '#experience', icon: 'fa-briefcase' },
-			{ name: 'Projects', path: '/projects', icon: 'fa-code' },
-			{ name: 'Contact', path: '/', hash: '#contact', icon: 'fa-paper-plane' }
-		];
+	const navLinks: {
+		name: string;
+		path: '/' | '/about' | '/projects';
+		hash?: string;
+		icon: string;
+	}[] = [
+		{ name: 'Home', path: '/', icon: 'fa-house' },
+		{ name: 'About', path: '/about', icon: 'fa-user' },
+		{ name: 'Experience', path: '/', hash: '#experience', icon: 'fa-briefcase' },
+		{ name: 'Projects', path: '/projects', icon: 'fa-code' },
+		{ name: 'Contact', path: '/', hash: '#contact', icon: 'fa-paper-plane' }
+	];
 
 	const socialLinks = [
 		{ name: 'GitHub', url: 'https://github.com/Ariffansyah', icon: 'fa-github' },
@@ -267,7 +271,7 @@
 		background: color-mix(in srgb, var(--surface) 45%, transparent);
 	}
 	:global(.dark) .reading-scrim {
-		background: color-mix(in srgb, var(--surface) 50%, transparent);
+		background: color-mix(in srgb, var(--surface) 72%, transparent);
 	}
 	/* The torii's pillars are darker than anything in the comic, so the ink page lifts the paper
 	   round its text further. */

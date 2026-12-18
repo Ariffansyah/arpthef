@@ -53,12 +53,8 @@
 	<meta name="twitter:description" content={project.description} />
 </svelte:head>
 
-<section class="relative z-10 mx-auto w-full max-w-6xl px-6 py-12 lg:px-10 lg:py-24">
-	<div
-		id="header"
-		class="mb-20 flex flex-col gap-6 lg:gap-10"
-		use:intersect
-	>
+<section class="relative z-10 mx-auto w-full max-w-6xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24">
+	<div id="header" class="mb-12 flex flex-col gap-6 lg:mb-20 lg:gap-10" use:intersect>
 		<div class="@container flex flex-col gap-4">
 			<h1
 				class="font-display plates text-ink text-[length:clamp(3rem,13cqw,9rem)] leading-[0.95] wrap-anywhere"
@@ -68,7 +64,6 @@
 				{/if}
 				<span class="judul-komik">{project.name.split(' ').slice(-1)}</span>
 			</h1>
-			<p class="narasi">Case Study / Project Details</p>
 		</div>
 
 		<div class="flex flex-wrap gap-3">
@@ -84,7 +79,7 @@
 	</div>
 
 	<div class="flex max-w-3xl flex-col gap-8" use:intersect>
-		<p class="text-ink-muted text-xl leading-relaxed font-medium md:text-2xl">
+		<p class="text-ink-muted text-lg leading-relaxed font-medium sm:text-xl md:text-2xl">
 			{project.description}
 		</p>
 
@@ -95,7 +90,9 @@
 
 	{#if data.html}
 		<!-- rendered server-side by $lib/markdown, which escapes raw HTML -->
-		<article class="markdown prose border-edge md:prose-lg mt-20 max-w-3xl border-t pt-16">
+		<article
+			class="markdown prose border-edge md:prose-lg mt-12 max-w-3xl border-t pt-10 lg:mt-20 lg:pt-16"
+		>
 			{@html data.html}
 		</article>
 
@@ -108,7 +105,7 @@
 	{/if}
 
 	{#if galleryImages.length > 0}
-		<div class="border-edge mt-32 border-t pt-16" use:intersect>
+		<div class="border-edge mt-16 border-t pt-10 lg:mt-32 lg:pt-16" use:intersect>
 			<div class="mb-12 flex items-baseline justify-between">
 				<h2 class="narasi">Gallery</h2>
 				<span class="text-ink-faint text-[10px] font-bold uppercase">Click to expand</span>
@@ -126,7 +123,7 @@
 							src={imgUrl}
 							alt="{project.name} screenshot"
 							loading="lazy"
-							class="aspect-video w-full cursor-pointer object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+							class="aspect-video w-full cursor-pointer object-cover transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0 pointer-fine:grayscale"
 						/>
 					</button>
 				{/each}
