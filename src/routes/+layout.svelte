@@ -107,17 +107,17 @@
 		<div class="dock-sensor" aria-hidden="true"></div>
 		<GroqChat bind:open={chatOpen} />
 		<nav
-			class="dock komik bg-card pointer-events-auto relative isolate rounded-full"
+			class="dock komik pointer-events-auto relative isolate rounded-lg"
 			class:tucked={tucked && !chatOpen}
 			aria-label="Main"
 		>
-			<div class="flex items-center gap-1 p-1.5 pb-2.5 md:gap-1.5">
+			<div class="flex items-center gap-1 p-1.5 pb-3 md:gap-2">
 				<ul class="flex items-center md:gap-1">
 					{#each navLinks as link (link.name)}
 						<li>
 							<a
-								class="font-display relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-full active:translate-y-px md:h-9 md:min-w-9 md:px-3
-								{isActive(link) ? 'text-on-pop' : 'text-ink hover:bg-pop/25'}"
+								class="font-display relative flex h-10 min-w-9 items-center justify-center rounded-md px-1.5 active:translate-y-px md:h-9 md:min-w-9 md:px-3
+								{isActive(link) ? 'text-cta-ink' : 'text-ink hover:bg-pop hover:text-on-pop'}"
 								style="font-size: calc(1.25rem * var(--display-nav-scale))"
 								href="{resolve(link.path)}{link.hash ?? ''}"
 								aria-label={link.name}
@@ -127,19 +127,22 @@
 								<!-- Behind the label via the dock's own stacking context, so a sliding pill never covers a neighbour. -->
 								{#if isActive(link)}
 									<span
-										class="bg-pop absolute inset-0 -z-10 rounded-full"
+										class="bg-cta border-edge-ink absolute inset-0 -z-10 -rotate-3 rounded-md border-2"
 										in:receive={{ key: 'pill' }}
 										out:send={{ key: 'pill' }}
 									></span>
 								{/if}
 								<!-- Wrapped: Font Awesome's unlayered CSS beats Tailwind's display utilities on the <i>. -->
-								<span class="md:hidden"><i class="fa-solid {link.icon} text-sm"></i></span>
-								<span class="hidden md:inline">{link.name}</span>
+								<span class={isActive(link) ? 'hidden' : 'md:hidden'}
+									><i class="fa-solid {link.icon} text-sm"></i></span
+								>
+								<!-- Phones name only the current page, so all five still fit. -->
+								<span class={isActive(link) ? '' : 'hidden md:inline'}>{link.name}</span>
 							</a>
 						</li>
 					{/each}
 				</ul>
-				<span class="bg-edge-ink h-6 w-0.5 rounded-full opacity-25" aria-hidden="true"></span>
+				<span class="bg-edge-ink h-6 w-0.5 -skew-x-12 opacity-40" aria-hidden="true"></span>
 				<button
 					id="chat-toggle"
 					type="button"
@@ -147,13 +150,13 @@
 					aria-expanded={chatOpen}
 					aria-controls="arp-chat"
 					aria-label={chatOpen ? 'Close chat' : 'Chat with arp AI'}
-					class="bot bg-cta text-cta-ink hover:bg-ink hover:text-surface flex h-10 w-10 items-center justify-center rounded-full active:translate-y-px md:h-9 md:w-9"
+					class="bot bg-pop text-on-pop border-edge-ink hover:bg-ink hover:text-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 active:translate-y-px md:h-9 md:w-9"
 				>
 					<i class="fa-solid {chatOpen ? 'fa-xmark' : 'fa-robot'}"></i>
 				</button>
 			</div>
 			<div
-				class="bg-cta absolute inset-x-5 bottom-1 h-[3px] origin-left rounded-full transition-transform duration-75 ease-linear"
+				class="bg-pop absolute inset-x-2 bottom-1 h-[3px] origin-left transition-transform duration-75 ease-linear"
 				style="transform: scaleX({scrollProgress});"
 				aria-hidden="true"
 			></div>
@@ -240,7 +243,11 @@
 {/if}
 
 <style>
+	/* Ben-Day dots, as on the other comic panels. */
 	.dock {
+		background:
+			radial-gradient(circle, rgb(255 105 105 / 0.18) 1px, transparent 1.5px) 0 0 / 7px 7px,
+			var(--surface);
 		transition: transform 250ms steps(3);
 	}
 	/* transform, not translate, so the glitch frames' translate can't pull it back on screen.
