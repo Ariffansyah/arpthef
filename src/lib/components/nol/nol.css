@@ -1,0 +1,636 @@
+/* The NOL theme's pages. Nested under .nol, so none of it reaches the comic theme. */
+.nol {
+	--violet: #5b2be0;
+	--hot: var(--cta);
+	--k: var(--surface);
+	--snap: cubic-bezier(0.2, 1.5, 0.4, 1);
+	font:
+		600 1.2rem/1.4 'Barlow Condensed',
+		'Arial Narrow',
+		sans-serif;
+	color: #fff;
+	text-shadow: none;
+
+	h1,
+	h2,
+	.f,
+	.card h2 {
+		font-family: var(--display);
+		font-weight: 800;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+	.in {
+		animation: nol-slam 0.38s var(--snap) calc(var(--i, 0) * 70ms + 120ms) backwards;
+	}
+
+	.pop {
+		animation: nol-pop 0.4s var(--snap) calc(var(--i, 0) * 90ms + 200ms) backwards;
+	}
+
+	/* keyboard lettering */
+	.cut {
+		display: flex;
+		align-items: center;
+	}
+	.cut i {
+		display: block;
+		min-width: 0.62em;
+		padding: 0.02em 0.13em 0.06em;
+		margin-right: 0.07em;
+		border-radius: 0.13em;
+		background: #fff;
+		color: var(--k);
+		font-style: normal;
+		text-align: center;
+		box-shadow:
+			0 0.09em 0 #b7a6f0,
+			0 0.09em 0 0.035em var(--k);
+		rotate: -2deg;
+		transition:
+			translate 0.1s,
+			box-shadow 0.1s;
+		animation: nol-key 0.34s var(--snap) calc(var(--n) * 38ms + 180ms) backwards;
+	}
+	.cut i:nth-child(3n) {
+		background: var(--hot);
+		box-shadow:
+			0 0.09em 0 #7da80a,
+			0 0.09em 0 0.035em var(--k);
+		rotate: 2.5deg;
+	}
+	.cut i:nth-child(4n + 2) {
+		background: #2c1a55;
+		color: #fff;
+		box-shadow:
+			0 0.09em 0 #7c4dff,
+			0 0.09em 0 0.035em var(--k);
+		rotate: 1deg;
+	}
+	.cut i:nth-child(5n) {
+		rotate: -4deg;
+	}
+	.cut i:hover {
+		translate: 0 0.07em;
+		box-shadow: 0 0.02em 0 0.035em var(--k);
+	}
+
+	/* home and title */
+	/* The character is text, so one font size scales all of it: 120 lines of 132 characters. */
+	.hero {
+		position: absolute;
+		right: calc(-23vh - 2vw);
+		top: 0;
+		height: 100vh;
+		pointer-events: none;
+	}
+	.hero canvas {
+		display: block;
+		height: 100%;
+		width: auto;
+		max-width: none;
+		mask: linear-gradient(#000 84%, transparent);
+		animation: nol-breathe 3.4s ease-in-out infinite alternate;
+	}
+	/* He prints from the top down once the canvas has something to show. */
+	.hero canvas[data-drawn] {
+		animation:
+			nol-print 0.7s steps(38) backwards,
+			nol-breathe 3.4s ease-in-out 0.7s infinite alternate;
+	}
+	.slab {
+		position: absolute;
+		right: -12vw;
+		top: -10vh;
+		width: 54vw;
+		height: 130vh;
+		background: var(--k);
+		transform: skewX(-14deg);
+		border-left: 14px solid #fff;
+		animation: nol-enter 0.35s ease-out backwards;
+	}
+	.ghost {
+		position: absolute;
+		right: 1vw;
+		top: 3vh;
+		writing-mode: vertical-rl;
+		font-size: 25vh;
+		color: transparent;
+		-webkit-text-stroke: 2px #ffffff55;
+	}
+	.title {
+		position: relative;
+		min-height: 100svh;
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: 1.6vh 3vw;
+		align-content: space-between;
+		padding: 4vh 3vw 4vh 4vw;
+		overflow: clip;
+	}
+	.stage {
+		position: absolute;
+		inset: 0;
+		overflow: clip;
+	}
+	.lead,
+	.title > .panel,
+	.title > .tech {
+		position: relative;
+		z-index: 2;
+	}
+	.lead {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.9vh;
+	}
+	.lead h1 {
+		font-size: clamp(2rem, min(4.5vw, 10vh), 6.4rem);
+	}
+	.lead h1 .cut + .cut {
+		margin: 0.12em 0 0 0.5em;
+	}
+	.job {
+		background: #fff;
+		color: var(--k);
+		padding: 2px 18px;
+		rotate: -2deg;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 1.05rem;
+	}
+	.lead .box {
+		max-width: 37rem;
+		padding: 14px 34px;
+		font-size: clamp(1.05rem, 2.5vh, 1.35rem);
+	}
+	.lead .box a {
+		white-space: nowrap;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		font-weight: 800;
+	}
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.cta .me {
+		font-size: clamp(1.1rem, 2.7vh, 1.5rem);
+		padding: 8px 24px;
+	}
+	/* The strip along the bottom: the face shows above it, whatever the screen height. */
+	.title > .panel {
+		align-self: stretch;
+		padding: 8px 16px;
+		rotate: -0.7deg;
+	}
+	.title > .panel + .panel {
+		rotate: 0.7deg;
+	}
+	.title > .tech {
+		grid-column: 1 / -1;
+	}
+	.p-projects {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.panel {
+		align-self: end;
+		background: var(--k);
+		border: 4px solid #fff;
+		box-shadow: 10px 10px 0 var(--hot);
+		padding: 12px 18px;
+		rotate: 1.5deg;
+	}
+	.panel h2 {
+		display: inline-block;
+		background: #fff;
+		color: var(--k);
+		font-size: 1.15rem;
+		padding: 4px 14px;
+		rotate: -2deg;
+		margin: 4px 0 6px;
+	}
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 5px 8px;
+		font-size: 1.05rem;
+		line-height: 1.2;
+	}
+	.row img {
+		width: 4rem;
+		aspect-ratio: 16/9;
+		object-fit: cover;
+		border: 2px solid #fff;
+	}
+	.row b {
+		font-size: 1.3rem;
+		font-weight: 400;
+	}
+	.row small {
+		display: block;
+		font-size: 0.95rem;
+		color: #dcd5f0;
+	}
+	.row time {
+		margin-left: auto;
+		white-space: nowrap;
+	}
+	a.row:hover,
+	a.row:focus-visible {
+		background: #fff;
+		color: var(--violet);
+	}
+
+	/* shared inner-screen parts */
+	.wrap {
+		position: relative;
+		z-index: 1;
+		max-width: 1240px;
+		min-height: 100%;
+		margin: auto;
+		padding: 5vh 4vw 100px;
+	}
+	.ttl {
+		font-size: clamp(2.8rem, min(9vw, 14vh), 7rem);
+		rotate: -4deg;
+		margin: 0 0 max(4vh, 2.6rem);
+		width: max-content;
+	}
+	.box {
+		background: var(--k);
+		padding: 26px 40px;
+		clip-path: polygon(0 4%, 98% 0, 100% 94%, 3% 100%);
+	}
+
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+	.facts li {
+		white-space: nowrap;
+		background: #fff;
+		color: var(--k);
+		padding: 4px 18px;
+		rotate: -2deg;
+		font-size: 1.1rem;
+		text-transform: uppercase;
+		box-shadow: 7px 7px 0 var(--k);
+	}
+	.facts li:nth-child(even) {
+		rotate: 2deg;
+	}
+	.tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		font-size: 1rem;
+	}
+	.tech li {
+		background: var(--k);
+		border: 1px solid #fff8;
+		padding: 1px 11px;
+		transform: skewX(-10deg);
+	}
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+		gap: 44px 40px;
+		margin-bottom: 44px;
+	}
+	.cards .card {
+		display: block;
+		height: 100%;
+		rotate: -1.5deg;
+		box-shadow: 12px 12px 0 var(--hot);
+		transition:
+			rotate 0.16s var(--snap),
+			scale 0.16s var(--snap),
+			box-shadow 0.16s;
+	}
+	.cards > :nth-child(even) .card {
+		rotate: 1.5deg;
+	}
+	.cards .card:is(:hover, :focus-visible) {
+		rotate: 0deg;
+		scale: 1.03;
+		box-shadow: 18px 18px 0 var(--hot);
+	}
+	.card .art {
+		transition: scale 0.35s ease-out;
+	}
+	.card:is(:hover, :focus-visible) .art {
+		scale: 1.03;
+	}
+
+	.cta .me:nth-child(n + 3) {
+		background: #6d3df2;
+		color: #fff;
+	}
+	.cta .me:nth-child(n + 3):hover {
+		background: #fff;
+		color: var(--k);
+	}
+
+	/* about */
+	.stat {
+		display: grid;
+		gap: 12px;
+		margin-top: 26px;
+	}
+	.stat li {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		background: #fff;
+		color: var(--k);
+		padding: 8px 26px;
+		width: fit-content;
+		clip-path: polygon(0 0, 100% 6%, 97% 100%, 1% 92%);
+		margin-left: calc(var(--i) * 18px);
+	}
+	.stat b {
+		font-size: 1.5rem;
+		color: var(--violet);
+	}
+
+	.card {
+		display: block;
+		background: #fff;
+		color: var(--k);
+		padding: 12px;
+		rotate: 3deg;
+		box-shadow: 14px 14px 0 var(--k);
+	}
+	.card .art {
+		display: block;
+		width: 100%;
+		object-fit: cover;
+		aspect-ratio: 16/10;
+		background: repeating-linear-gradient(115deg, var(--k) 0 24px, var(--hot) 24px 48px);
+		clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+	}
+	.card h2 {
+		font-size: 2.4rem;
+		margin: 10px 10px 4px;
+	}
+	.card p {
+		margin: 0 10px 8px;
+	}
+
+	/* contact */
+	.chat {
+		max-width: 760px;
+		display: grid;
+		gap: 20px;
+	}
+	.msg {
+		display: flex;
+		gap: 18px;
+		align-items: center;
+	}
+	.face {
+		flex: none;
+		width: 92px;
+		height: 76px;
+		display: grid;
+		place-items: center;
+		background: var(--k);
+		color: var(--hot);
+		font:
+			700 1.5rem/1 'Fira Code',
+			monospace;
+		border: 4px solid var(--k);
+		outline: 4px solid #fff;
+		transform: skewX(-10deg) rotate(-4deg);
+	}
+	.say {
+		background: var(--k);
+		border: 0;
+		padding: 16px 34px;
+		font-size: 1.3rem;
+		clip-path: polygon(0 50%, 20px 34%, 14px 6%, 100% 0, 97% 100%, 18px 92%, 20px 62%);
+	}
+	.me {
+		justify-self: end;
+		background: #fff;
+		color: var(--k);
+		padding: 14px 38px;
+		font-size: 1.5rem;
+		clip-path: polygon(2% 0, 100% 8%, 98% 92%, 0 100%);
+		transition: scale 0.12s var(--snap);
+		overflow-wrap: anywhere;
+	}
+	.me:hover,
+	.me:focus-visible {
+		background: var(--k);
+		color: #fff;
+		scale: 1.06;
+	}
+	.soc {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		justify-content: flex-end;
+	}
+
+	/* the frame of the inner pages */
+	&.page {
+		position: relative;
+		min-height: 100svh;
+		overflow: clip;
+	}
+	&.beside .slab {
+		height: 100%;
+		top: 0;
+		/* Runs far past the edge, since the lean drifts further left the longer the page is. */
+		right: -100vw;
+		width: 146vw;
+		transform-origin: 0 0;
+	}
+	&.beside .wrap {
+		margin: 0;
+		max-width: 63%;
+	}
+	.story {
+		margin: 26px 0;
+		padding: 18px 30px 22px;
+		border: 4px solid #fff;
+		background: var(--k);
+		box-shadow: 10px 10px 0 var(--hot);
+	}
+	.story h2 {
+		display: inline-block;
+		margin-bottom: 6px;
+		padding: 4px 14px;
+		background: #fff;
+		color: var(--k);
+		font-size: 1.15rem;
+		rotate: -2deg;
+	}
+	.story p {
+		margin-top: 10px;
+		font:
+			500 1.05rem/1.6 Barlow,
+			sans-serif;
+	}
+	.tech + .cta {
+		margin-top: 26px;
+	}
+	@media (min-width: 1280px) {
+		.lead {
+			grid-column: 1 / -1;
+			max-width: 61%;
+		}
+		.lead .box {
+			max-width: 33rem;
+		}
+		.title .p-projects {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 10px;
+		}
+		.title .p-projects .row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 6px;
+			padding: 6px;
+		}
+		.title .p-projects img {
+			width: 100%;
+			aspect-ratio: 1;
+		}
+	}
+	@media (max-width: 1279px) {
+		&.beside .wrap {
+			max-width: none;
+		}
+		&.beside .wrap > .ttl {
+			margin-bottom: 42svh;
+		}
+		&.beside .slab {
+			right: -75vw;
+			width: 130vw;
+		}
+		/* On small screens the character gets the first view, and the text follows on solid panels. */
+		.hero {
+			top: 15svh;
+			right: auto;
+			left: 50%;
+			height: min(64svh, 165vw);
+			translate: -47.8%;
+		}
+		.slab {
+			width: 130vw;
+			right: -75vw;
+		}
+		.ghost {
+			display: none;
+		}
+		.title {
+			display: flex;
+			flex-direction: column;
+			gap: 26px;
+			padding: 4vh 5vw 60px;
+		}
+		.stage {
+			height: 100svh;
+			bottom: auto;
+			clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+		}
+		.lead {
+			gap: 16px;
+		}
+		.lead h1 {
+			font-size: 7vw;
+		}
+		.lead h1 .cut + .cut {
+			margin-left: 0.3em;
+		}
+		.job {
+			font-size: 1rem;
+		}
+		/* Leaves the face showing between the name and the bio. */
+		.lead .box {
+			margin-top: calc(46svh - max(0px, 7vw - 28px));
+		}
+		.row time {
+			display: none;
+		}
+		.ttl {
+			font-size: min(12vw, 5rem);
+		}
+		.box {
+			padding: 24px 28px;
+		}
+		.msg {
+			gap: 10px;
+		}
+		.face {
+			width: 66px;
+			height: 58px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation: none !important;
+			transition: none !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+/* One rem scales with the screen, so the poster fills big monitors. */
+html:has(.nol:not(.load)) {
+	font-size: clamp(16px, min(1.1vw, 1.95vh), 26px);
+}
+@keyframes nol-slam {
+	from {
+		opacity: 0;
+		translate: -70vw 0;
+		rotate: -14deg;
+	}
+}
+@keyframes nol-pop {
+	from {
+		opacity: 0;
+		scale: 0;
+		rotate: 25deg;
+	}
+}
+@keyframes nol-enter {
+	from {
+		translate: 70vw 0;
+	}
+}
+@keyframes nol-breathe {
+	to {
+		translate: 0 -8px;
+		scale: 1.012;
+	}
+}
+@keyframes nol-key {
+	from {
+		opacity: 0;
+		translate: 0 -0.9em;
+		scale: 1.5;
+	}
+	70% {
+		translate: 0 0.08em;
+	}
+}
+@keyframes nol-print {
+	from {
+		clip-path: inset(0 0 100%);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}

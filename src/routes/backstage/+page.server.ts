@@ -9,6 +9,7 @@ import {
 	getProjects,
 	isAdmin
 } from '$lib/server/db';
+import { isTheme, themes } from '$lib/themes';
 
 export const load = async ({ cookies }) => {
 	const admin = await getAdmin(cookies);
@@ -115,6 +116,16 @@ export const actions = {
 			.upload(path, file, { contentType: file.type });
 		if (error) return fail(400, { message: error.message });
 		return { url: db.storage.from('images').getPublicUrl(path).data.publicUrl };
+	},
+
+	setTheme: async ({ request, cookies }) => {
+		if (!(await getAdmin(cookies))) return expired();
+		const theme = str(await request.formData(), 'theme');
+		if (!isTheme(theme)) return fail(400, { message: 'Unknown theme.' });
+		const { error } = await db.from('settings').upsert({ key: 'theme', value: theme });
+		return error
+			? fail(400, { message: error.message })
+			: { message: `${themes[theme].name} is live. Visitors see it within a minute or so.` };
 	},
 
 	uploadCv: async ({ request, cookies }) => {

@@ -270,6 +270,14 @@ let queue: [HTMLElement, 'portal' | 'symbiote'][] = [];
  * app.css holds each one hidden for its first 83 ms, so the wait never shows.
  */
 export function emerge(el: HTMLElement, from: 'portal' | 'symbiote') {
+	// Portals and goo belong to the comic; NOL's blocks unroll. The margin keeps hard shadows in.
+	if (document.documentElement.dataset.theme === 'nol') {
+		el.animate(
+			{ clipPath: ['inset(-20px 100% -20px -20px)', 'inset(-20px)'] },
+			{ duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' }
+		);
+		return;
+	}
 	if (!queue.length)
 		requestAnimationFrame(() => {
 			const ink = queue.map(([el, from]) => measure(el, from));

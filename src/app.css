@@ -120,6 +120,41 @@
 	color: var(--ink);
 }
 
+/* NOL: a violet and lime poster. After .dark, which both themes carry. */
+:root[data-theme='nol'] {
+	--surface: #120a24;
+	--card: #21143f;
+	--ink: #fff;
+	--ink-muted: #dcd5f0;
+	--ink-faint: #b9aedb;
+	--brand: #c8ff2e;
+	--brand-hover: #dcff7a;
+	--cta: #c8ff2e;
+	--cta-ink: #120a24;
+	--edge: rgb(255 255 255 / 0.35);
+	--edge-strong: #fff;
+	--edge-ink: #fff;
+	--shadow: #7c4dff;
+	--pop: #c8ff2e;
+	--on-pop: #120a24;
+	--plate-a: transparent;
+	--plate-b: transparent;
+	--label: #fff;
+	--label-ink: #120a24;
+	--note: #fff;
+	--note-ink: #120a24;
+	--label-edge: #120a24;
+	--title-edge: #120a24;
+	--display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--display-weight: 800;
+	--display-tracking: 0;
+
+	font-family: 'Barlow', sans-serif;
+}
+:root[data-theme='nol'] :is(.komik, .tekan) {
+	border-radius: 0;
+}
+
 /* Each display face ships one weight; stop the browser faking bold. */
 .font-display {
 	font-synthesis: none;

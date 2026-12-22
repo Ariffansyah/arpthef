@@ -30,7 +30,14 @@ create table experiences (
 	created_at timestamptz not null default now()
 );
 
-revoke all on projects, experiences from anon, authenticated;
+-- Site-wide choices made in /backstage, e.g. key 'theme', value 'comic' or 'nol'.
+create table settings (
+	key text primary key,
+	value text not null
+);
+
+revoke all on projects, experiences, settings from anon, authenticated;
+grant all on settings to service_role;
 
 -- Images are public to view by URL. With no storage policies, only the
 -- server (secret key) can upload, list or delete.

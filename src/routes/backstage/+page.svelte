@@ -3,6 +3,7 @@
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { Project, Experience } from '$lib/server/db';
 	import { renderMarkdown } from '$lib/markdown';
+	import { themes } from '$lib/themes';
 	import { technologies as skills } from '$lib/constant/apps';
 
 	let { data, form } = $props();
@@ -20,7 +21,7 @@
 	const primary =
 		'w-fit bg-cta px-6 py-3 text-xs font-black tracking-widest text-cta-ink uppercase hover:bg-brand-hover disabled:opacity-50';
 
-	let tab = $state<'projects' | 'experiences' | 'cv'>('projects');
+	let tab = $state<'projects' | 'experiences' | 'cv' | 'theme'>('projects');
 	let project = $state<ProjectForm | null>(null);
 	let experience = $state<ExperienceForm | null>(null);
 	let uploading = $state(false);
@@ -248,6 +249,12 @@
 						: 'text-ink-faint hover:text-ink-muted'}"
 					onclick={() => ((tab = 'cv'), (project = experience = null))}>CV</button
 				>
+				<button
+					class="text-xs font-black tracking-widest uppercase {tab === 'theme'
+						? 'text-brand'
+						: 'text-ink-faint hover:text-ink-muted'}"
+					onclick={() => ((tab = 'theme'), (project = experience = null))}>Theme</button
+				>
 			</div>
 			<form method="POST" action="?/logout" use:enhance class="flex items-center gap-6">
 				<span class="text-ink-faint text-xs">{data.email}</span>
@@ -255,7 +262,26 @@
 			</form>
 		</div>
 
-		{#if tab === 'cv'}
+		{#if tab === 'theme'}
+			<form method="POST" action="?/setTheme" use:enhance class="flex max-w-3xl flex-col gap-6">
+				<p class="text-ink-muted text-sm">
+					The look every visitor sees. Your content stays the same.
+				</p>
+				<ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+					{#each Object.entries(themes) as [id, theme] (id)}
+						<li class="border-edge bg-card flex flex-col items-start gap-3 border p-6">
+							<h2 class="text-ink text-xl font-black">{theme.name}</h2>
+							<p class="text-ink-muted flex-1 text-sm">{theme.about}</p>
+							{#if data.theme === id}
+								<p class="text-brand py-3 text-xs font-black tracking-widest uppercase">Live now</p>
+							{:else}
+								<button class={primary} name="theme" value={id}>Use {theme.name}</button>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</form>
+		{:else if tab === 'cv'}
 			<form
 				method="POST"
 				action="?/uploadCv"

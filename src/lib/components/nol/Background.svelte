@@ -1,0 +1,79 @@
+<script lang="ts">
+	// Code drifting up the page: text, left (%), size (vw), seconds per climb, head start.
+	const glyphs: [string, number, number, number, number][] = [
+		['{ }', 6, 9, 26, 6],
+		['</>', 30, 5, 19, 14],
+		[';', 47, 12, 31, 22],
+		['01', 66, 6, 22, 3],
+		['=>', 86, 7, 28, 17]
+	];
+</script>
+
+<div class="bg" aria-hidden="true">
+	<div class="bands"></div>
+	<div class="dots"></div>
+	{#each glyphs as [text, x, size, time, start] (text)}
+		<b
+			style="left: {x}%; font-size: {size}vw; animation-duration: {time}s; animation-delay: -{start}s"
+			>{text}</b
+		>
+	{/each}
+</div>
+
+<style>
+	.bg {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		background: #5b2be0;
+	}
+	/* Moves by exactly one repeat of the pattern, so the loop has no seam. */
+	.bands {
+		position: absolute;
+		inset: -20% -320px;
+		background: repeating-linear-gradient(90deg, #4e22c8 0 160px, #5b2be0 160px 320px);
+		transform: skewX(-24deg);
+		will-change: translate;
+		animation: slide 14s linear infinite;
+	}
+	.dots {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(#120a24 1.8px, transparent 2.4px) 0 0 / 14px 14px;
+		opacity: 0.55;
+		mask: linear-gradient(15deg, #000, transparent 55%);
+	}
+	b {
+		position: absolute;
+		top: 100%;
+		color: #120a24;
+		font-family: 'Fira Code', monospace;
+		line-height: 1;
+		white-space: nowrap;
+		opacity: 0.4;
+		animation: climb linear infinite;
+	}
+	b:nth-of-type(even) {
+		color: #c8ff2e;
+		opacity: 0.35;
+	}
+	@keyframes slide {
+		to {
+			translate: 320px 0;
+		}
+	}
+	@keyframes climb {
+		to {
+			transform: translateY(-140vh) rotate(40deg);
+		}
+	}
+	:global([data-lite]) :is(.bands, b) {
+		animation-play-state: paused;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.bands,
+		b {
+			animation-play-state: paused;
+		}
+	}
+</style>
