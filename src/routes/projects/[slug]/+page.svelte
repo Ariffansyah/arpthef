@@ -53,7 +53,11 @@
 	<meta name="twitter:description" content={project.description} />
 </svelte:head>
 
-<section class="relative z-10 mx-auto w-full max-w-6xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24">
+<section
+	class="relative z-10 mx-auto w-full max-w-6xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24"
+	class:nol={data.theme === 'nol'}
+	class:detail={data.theme === 'nol'}
+>
 	<div id="header" class="mb-12 flex flex-col gap-6 lg:mb-20 lg:gap-10" use:intersect>
 		<div class="@container flex flex-col gap-4">
 			<h1
@@ -78,7 +82,7 @@
 		</div>
 	</div>
 
-	<div class="flex max-w-3xl flex-col gap-8" use:intersect>
+	<div class="intro flex max-w-3xl flex-col gap-8" use:intersect>
 		<p class="text-ink-muted text-lg leading-relaxed font-medium sm:text-xl md:text-2xl">
 			{project.description}
 		</p>

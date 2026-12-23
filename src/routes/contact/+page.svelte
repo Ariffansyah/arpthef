@@ -25,17 +25,21 @@
 			<div class="face" aria-hidden="true">^_^</div>
 			<p class="say">I'm open to new opportunities. Pick a reply.</p>
 		</div>
-		<div class="soc">
-			<a class="me f pop" style="--i: 5" href="mailto:{EMAIL}">{EMAIL}</a>
+		<ul class="picks f" aria-label="Ways to reach me">
+			<li class="pop" style="--i: 4">
+				<a href="mailto:{EMAIL}">
+					<i class="fa-solid fa-envelope" aria-hidden="true"></i><b>Email</b><span>{EMAIL}</span>
+				</a>
+			</li>
 			{#each socials as s, i (s.name)}
-				<a
-					class="me f pop"
-					style="--i: {6 + i}"
-					href={s.url}
-					target="_blank"
-					rel="noopener noreferrer">{s.name}</a
-				>
+				<li class="pop" style="--i: {5 + i}">
+					<a href={s.url} target="_blank" rel="noopener noreferrer">
+						<i class="fa-brands {s.icon}" aria-hidden="true"></i><b>{s.name}</b><span
+							>{new URL(s.url).pathname.split('/').findLast(Boolean)}</span
+						>
+					</a>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
 </NolPage>

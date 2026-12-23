@@ -12,6 +12,7 @@
 <div class="bg" aria-hidden="true">
 	<div class="bands"></div>
 	<div class="dots"></div>
+	<div class="star"><div><div></div></div></div>
 	{#each glyphs as [text, x, size, time, start] (text)}
 		<b
 			style="left: {x}%; font-size: {size}vw; animation-duration: {time}s; animation-delay: -{start}s"
@@ -42,6 +43,38 @@
 		background: radial-gradient(#120a24 1.8px, transparent 2.4px) 0 0 / 14px 14px;
 		opacity: 0.55;
 		mask: linear-gradient(15deg, #000, transparent 55%);
+	}
+	/* Three stars, one inside the other. */
+	.star,
+	.star div {
+		position: absolute;
+		inset: 13%;
+		background: #120a24;
+		clip-path: polygon(
+			50% 0,
+			61.8% 33.8%,
+			97.6% 34.5%,
+			69% 56.2%,
+			79.4% 90.5%,
+			50% 70%,
+			20.6% 90.5%,
+			31% 56.2%,
+			2.4% 34.5%,
+			38.2% 33.8%
+		);
+	}
+	.star {
+		inset: auto -14vh -22vh auto;
+		width: 92vh;
+		aspect-ratio: 1;
+		opacity: 0.55;
+		rotate: 14deg;
+	}
+	.star > div {
+		background: #5b2be0;
+	}
+	.star > div > div {
+		background: #120a24;
 	}
 	b {
 		position: absolute;

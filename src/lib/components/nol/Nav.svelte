@@ -54,10 +54,14 @@
 		onclick={() => (chatOpen = !chatOpen)}
 		aria-expanded={chatOpen}
 		aria-controls="arp-chat"
-		aria-label={chatOpen ? 'Close chat' : 'Chat with arp AI'}
+		aria-label={chatOpen ? 'Close chat' : 'Ask AI about arp'}
 	>
 		<i class="fa-solid {chatOpen ? 'fa-xmark' : 'fa-robot'}"></i>
-		<span class="say">{chatOpen ? 'Close' : 'Ask AI'}</span>
+		<span class="face" aria-hidden="true">{chatOpen ? '^o^' : '^_^'}</span>
+		<span class="say" aria-hidden="true">
+			<b>{chatOpen ? 'Close' : 'Ask AI'}</b>
+			<small>{chatOpen ? 'see you' : 'about arp'}</small>
+		</span>
 	</button>
 	<div class="progress" style="--p: {progress}" aria-hidden="true"></div>
 </nav>
@@ -185,6 +189,7 @@
 		transform: scaleX(var(--p));
 		transform-origin: 0 50%;
 	}
+	.face,
 	.say {
 		display: none;
 	}
@@ -227,11 +232,11 @@
 			--size: min(calc(var(--side) * 0.19), 10.5vh);
 			flex-direction: column;
 			align-items: flex-start;
-			justify-content: center;
-			gap: 6vh;
+			justify-content: space-between;
+			gap: 0;
 			width: var(--side);
 			height: 100dvh;
-			padding: 0 0 0 calc(var(--side) * 0.07);
+			padding: 4vh 0 4vh calc(var(--side) * 0.07);
 			animation-name: slide-in;
 		}
 		.nav::before,
@@ -245,6 +250,13 @@
 			transform: none;
 			clip-path: polygon(0 0, 100% 0, 66% 100%, 0 100%);
 		}
+		/* Halftone rising from the foot of the panel. */
+		.nav::before {
+			background:
+				linear-gradient(var(--surface) 45%, transparent),
+				radial-gradient(#4e22c8 2.4px, transparent 3px) 0 0 / 14px 14px,
+				var(--surface);
+		}
 		.nav::after {
 			right: calc(6% - 12px);
 			z-index: -4;
@@ -253,7 +265,8 @@
 		ul {
 			flex-direction: column;
 			align-items: flex-start;
-			gap: 0.6vh;
+			gap: 1.4vh;
+			margin-block: auto;
 			rotate: -7deg;
 		}
 		li:nth-child(2) {
@@ -299,17 +312,53 @@
 			color: #5b2be0;
 		}
 		button {
+			--u: calc(var(--side) / 100);
 			display: flex;
-			gap: 10px;
 			align-items: center;
-			justify-content: center;
+			gap: calc(var(--u) * 2);
 			width: auto;
-			padding: 0 16px;
-			font: 800 1.2rem/1 var(--display);
-			text-transform: uppercase;
+			height: auto;
+			border: 0;
+			background: none;
+			transform: none;
+			filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff)
+				drop-shadow(0 -3px #fff);
+		}
+		button:is(:hover, [aria-expanded='true']) {
+			background: none;
+			scale: 1.05;
+		}
+		button > i {
+			display: none;
+		}
+		.face {
+			display: grid;
+			place-items: center;
+			width: calc(var(--u) * 27);
+			height: calc(var(--u) * 22);
+			background: var(--surface);
+			color: var(--cta);
+			font:
+				700 calc(var(--u) * 7) / 1 'Fira Code',
+				monospace;
+			transform: skewX(-10deg) rotate(-5deg);
+			animation: nod 2.4s steps(1) infinite;
 		}
 		.say {
-			display: inline;
+			display: grid;
+			justify-items: start;
+			padding: calc(var(--u) * 3.5) calc(var(--u) * 7) calc(var(--u) * 4) calc(var(--u) * 11);
+			background: var(--cta);
+			color: var(--cta-ink);
+			font: 800 calc(var(--u) * 12) / 0.95 var(--display);
+			text-transform: uppercase;
+			clip-path: polygon(0 60%, 11% 40%, 7% 6%, 100% 0, 96% 94%, 8% 100%, 11% 68%);
+		}
+		.say small {
+			font-size: calc(var(--u) * 6);
+		}
+		button:hover .say {
+			background: #fff;
 		}
 		.progress {
 			inset: 0 auto 0 0;
@@ -318,11 +367,10 @@
 			transform: scaleY(var(--p));
 			transform-origin: 50% 0;
 		}
-		/* The panel hangs above the bar by default; beside a sidebar it opens to the right. */
-		:global(.dock-wrap:has(.nav) #arp-chat) {
-			right: auto;
-			bottom: 0;
-			left: calc(100% + 24px);
+	}
+	@keyframes nod {
+		50% {
+			translate: 0 -4px;
 		}
 	}
 	@keyframes wobble {
@@ -337,6 +385,7 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.nav,
+		.face,
 		a::before,
 		.word b {
 			animation: none !important;

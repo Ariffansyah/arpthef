@@ -2,6 +2,8 @@
 	import VerseBackground from '$lib/components/VerseBackground.svelte';
 	import NolBackground from '$lib/components/nol/Background.svelte';
 	import NolPageWipe from '$lib/components/nol/PageWipe.svelte';
+	import NolFooter from '$lib/components/nol/Footer.svelte';
+	import NolTalk from '$lib/components/nol/Talk.svelte';
 	import NolNav from '$lib/components/nol/Nav.svelte';
 	import GroqChat from '$lib/components/GroqChat.svelte';
 	import '../app.css';
@@ -134,7 +136,6 @@
 		class="dock-wrap pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto w-fit
 		{data.theme === 'nol' ? 'xl:inset-y-0 xl:right-auto xl:mx-0' : ''}"
 	>
-		<GroqChat bind:open={chatOpen} />
 		{#if data.theme === 'nol'}
 			<NolNav
 				links={nolLinks}
@@ -144,6 +145,7 @@
 				bind:chatOpen
 			/>
 		{:else}
+			<GroqChat bind:open={chatOpen} />
 			<nav class="dock komik pointer-events-auto relative isolate rounded-lg" aria-label="Main">
 				<div class="flex items-center gap-1 p-1.5 pb-3 md:gap-2">
 					<ul class="flex items-center md:gap-1">
@@ -197,59 +199,57 @@
 		{/if}
 	</div>
 
+	{#if data.theme === 'nol'}
+		<NolTalk bind:open={chatOpen} />
+	{/if}
+
 	<main class="relative z-10 flex-1 {data.theme === 'nol' ? 'xl:pl-(--side)' : ''}">
 		<div class="min-h-screen">
 			{@render children()}
 		</div>
 
-		<!-- pb clears the floating dock. -->
-		<footer class="border-edge-ink bg-surface border-t-3 px-6 pt-10 pb-28 lg:px-10">
-			<div
-				class="mx-auto flex max-w-7xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left"
-			>
-				<div class="flex flex-col items-center gap-3 md:items-start">
-					<p class="narasi -rotate-2">To be continued…</p>
-					<a class="font-display judul-komik text-5xl" href={resolve('/')}>
-						arp<span class="text-pop">.</span>
-					</a>
-				</div>
-
-				<div class="flex flex-col items-center gap-4 md:items-end">
-					<div class="flex flex-wrap justify-center gap-3">
-						<a
-							href={resolve('/assets/cv/cv-en.pdf')}
-							target="_blank"
-							class="tekan bg-cta text-cta-ink hover:bg-ink hover:text-surface font-display flex h-10 items-center gap-2 rounded-md px-4 text-xl [text-shadow:none]"
-						>
-							<i class="fa-solid fa-file-arrow-down text-base"></i> CV
+		{#if data.theme === 'nol'}
+			<NolFooter />
+		{:else}
+			<!-- pb clears the floating dock. -->
+			<footer class="border-edge-ink bg-surface border-t-3 px-6 pt-10 pb-28 lg:px-10">
+				<div
+					class="mx-auto flex max-w-7xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left"
+				>
+					<div class="flex flex-col items-center gap-3 md:items-start">
+						<p class="narasi -rotate-2">To be continued…</p>
+						<a class="font-display judul-komik text-5xl" href={resolve('/')}>
+							arp<span class="text-pop">.</span>
 						</a>
-						{#each socialLinks as s (s.name)}
-							<a
-								href={s.url}
-								target="_blank"
-								class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop flex h-10 w-10 items-center justify-center rounded-md"
-								aria-label={s.name}
-							>
-								<i class="fa-brands {s.icon}"></i>
-							</a>
-						{/each}
 					</div>
-					<p class="text-ink-faint text-[10px] font-bold tracking-widest uppercase">
-						&copy; {new Date().getFullYear()} Mohammad Ariffansyah · Surabaya, ID
-					</p>
-					{#if data.theme === 'nol'}
-						<p class="text-ink-faint text-[10px] font-bold tracking-widest uppercase">
-							Character based on Haru by
+
+					<div class="flex flex-col items-center gap-4 md:items-end">
+						<div class="flex flex-wrap justify-center gap-3">
 							<a
-								href="https://mugkaburi.itch.io/characters-spritesportrait-set-1"
+								href={resolve('/assets/cv/cv-en.pdf')}
 								target="_blank"
-								class="underline">Muggu</a
+								class="tekan bg-cta text-cta-ink hover:bg-ink hover:text-surface font-display flex h-10 items-center gap-2 rounded-md px-4 text-xl [text-shadow:none]"
 							>
+								<i class="fa-solid fa-file-arrow-down text-base"></i> CV
+							</a>
+							{#each socialLinks as s (s.name)}
+								<a
+									href={s.url}
+									target="_blank"
+									class="tekan bg-card text-ink hover:bg-pop hover:text-on-pop flex h-10 w-10 items-center justify-center rounded-md"
+									aria-label={s.name}
+								>
+									<i class="fa-brands {s.icon}"></i>
+								</a>
+							{/each}
+						</div>
+						<p class="text-ink-faint text-[10px] font-bold tracking-widest uppercase">
+							&copy; {new Date().getFullYear()} Mohammad Ariffansyah · Surabaya, ID
 						</p>
-					{/if}
+					</div>
 				</div>
-			</div>
-		</footer>
+			</footer>
+		{/if}
 	</main>
 </div>
 
@@ -264,7 +264,7 @@
 {/if}
 
 <!-- NOL's own pages put text on solid panels, so their poster stays at full strength. -->
-{#if data.theme !== 'nol' || page.error || /^\/(backstage|projects\/.)/.test(page.url.pathname)}
+{#if data.theme !== 'nol' || page.error || page.url.pathname.startsWith('/backstage')}
 	<div class="reading-scrim pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
 {/if}
 

@@ -31,6 +31,7 @@
 			bridge the gap between technical complexity and user-friendly design.
 		</p>
 	</div>
+	<h2 class="label">Skills</h2>
 	<ul class="tech in" style="--i: 6" aria-label="Tech stack">
 		{#each technologies as tech (tech.name)}<li>{tech.name}</li>{/each}
 	</ul>

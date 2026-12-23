@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { ask } from '$lib/chat';
 	import { ooze } from '$lib/symbiote';
 
 	/** The toggle lives in the dock (#chat-toggle); this is only the panel. */
@@ -26,7 +27,8 @@
 		document.getElementById('chat-toggle')?.focus();
 	}
 
-	function scroll() {
+	async function scroll() {
+		await tick();
 		chatEnd?.scrollIntoView({ behavior: 'smooth' });
 	}
 
@@ -38,17 +40,8 @@
 		loading = true;
 		scroll();
 
-		try {
-			const res = await fetch('/api/chat', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ messages: messages.filter((m) => m.role === 'user') })
-			});
-			const data = await res.json();
-			messages = [...messages, { role: 'assistant', content: data.reply || 'no response' }];
-		} catch {
-			messages = [...messages, { role: 'assistant', content: 'connection error' }];
-		}
+		const reply = await ask(messages.filter((m) => m.role === 'user').map((m) => m.content));
+		messages = [...messages, { role: 'assistant', content: reply }];
 		loading = false;
 		scroll();
 	}

@@ -1,6 +1,5 @@
 <script lang="ts">
-	import ExperienceTabs from '$lib/components/ExperienceTabs.svelte';
-	import NolPage from '$lib/components/nol/Page.svelte';
+	import NolExperience from '$lib/components/nol/Experience.svelte';
 
 	let { data } = $props();
 </script>
@@ -23,9 +22,4 @@
 	<link rel="canonical" href="https://arpthef.my.id/experience" />
 </svelte:head>
 
-<NolPage title="Experience">
-	<ExperienceTabs
-		experiences={data.experiences}
-		class="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3"
-	/>
-</NolPage>
+<NolExperience experiences={data.experiences} />
