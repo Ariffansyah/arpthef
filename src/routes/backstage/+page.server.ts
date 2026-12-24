@@ -57,6 +57,10 @@ export const actions = {
 		if (!(await getAdmin(cookies))) return expired();
 		const f = await request.formData();
 		const name = str(f, 'name');
+		const visit_link = str(f, 'visit_link');
+		// The form's type="url" lets javascript: through, and this becomes a link on a public page.
+		if (visit_link && !/^https?:\/\//i.test(visit_link))
+			return fail(400, { message: 'The visit link must start with http:// or https://.' });
 		const techIcons = f.getAll('tech_icon').map(String);
 		return write('projects', str(f, 'id'), {
 			name,
@@ -68,7 +72,7 @@ export const actions = {
 					.replace(/^-|-$/g, ''),
 			description: str(f, 'description'),
 			details: str(f, 'details'),
-			visit_link: str(f, 'visit_link') || null,
+			visit_link: visit_link || null,
 			sort: Number(str(f, 'sort')) || 0,
 			images: f.getAll('images').map(String),
 			// each tech chip posts a tech_name + tech_icon pair
