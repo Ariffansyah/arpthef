@@ -109,7 +109,9 @@
 		transform-origin: 50% 0;
 		animation: shut 0.26s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--n) * 9ms) both;
 	}
+	/* Above every slat's colour, or the next slat's shows through the slanted seam. */
 	.slats div::after {
+		z-index: 1;
 		inset: 0 -2px;
 		background: var(--k);
 		animation-delay: calc(var(--n) * 9ms + 60ms);
