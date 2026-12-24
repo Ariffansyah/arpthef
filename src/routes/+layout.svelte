@@ -266,7 +266,7 @@
 {/if}
 
 <!-- NOL's own pages put text on solid panels, so their poster stays at full strength. -->
-{#if data.theme !== 'nol' || page.error || page.url.pathname.startsWith('/backstage')}
+{#if data.theme !== 'nol' || page.url.pathname.startsWith('/backstage')}
 	<div class="reading-scrim pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
 {/if}
 

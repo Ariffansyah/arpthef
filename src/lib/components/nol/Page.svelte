@@ -14,8 +14,10 @@
 
 <section class="nol page" class:beside={character}>
 	{#if character}
-		<div class="slab" aria-hidden="true"></div>
-		<div aria-hidden="true"><Hero /></div>
+		<div class="pin" aria-hidden="true">
+			<div class="slab"></div>
+			<Hero />
+		</div>
 	{/if}
 	<div class="wrap">
 		<h1 class="ttl" aria-label={title}><Cut text={title} /></h1>
