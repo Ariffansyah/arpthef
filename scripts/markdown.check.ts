@@ -19,4 +19,28 @@ assert.match(html, /line one<br>line two/, 'single newline should become <br>');
 assert.doesNotMatch(html, /<script|<img/i, 'raw HTML must be escaped');
 assert.match(html, /<a href="https:\/\/example.com">ok<\/a>/);
 assert.doesNotMatch(html, /href="\s*javascript/i, 'javascript: links must be dropped');
+// Browsers decode entities in an href, so these all run as javascript: when clicked.
+for (const href of [
+	'java&#115;cript:alert(1)',
+	'&#106;avascript:alert(1)',
+	'javascript&colon;alert(1)',
+	'java&Tab;script:alert(1)',
+	'data:text/html,x',
+	'vbscript:x'
+]) {
+	assert.doesNotMatch(renderMarkdown(`[x](${href})`), /<a /, `${href} must be dropped`);
+	assert.doesNotMatch(renderMarkdown(`[x][r]\n\n[r]: ${href}`), /<a /, `${href} by reference`);
+}
+for (const href of [
+	'http://a.b',
+	'https://a.b/c?d=1&e=2',
+	'mailto:a@b.c',
+	'/about',
+	'#top',
+	'./x'
+]) {
+	assert.match(renderMarkdown(`[x](${href})`), /<a href=/, `${href} must stay a link`);
+}
+assert.match(renderMarkdown('see https://a.b and me@a.b'), /https:\/\/a\.b".*mailto:me@a\.b/);
+
 console.log('markdown ok');
