@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { intersect } from '$lib/actions/intersect';
 	import { cubicOut } from 'svelte/easing';
 	import { resolve } from '$app/paths';
@@ -27,24 +28,10 @@
 	}
 </script>
 
-<svelte:head>
-	<title>About me - arp</title>
-	<meta name="description" content="Learn more about Mohammad Ariffansyah." />
-	<meta
-		name="keywords"
-		content="about, arp, arpthef, mohammad, ariffansyah, developer, programmer, backend, frontend, fullstack"
-	/>
-	<meta name="author" content="Mohammad Ariffansyah" />
-	<meta property="og:title" content="About me - arp" />
-	<meta property="og:image" content="https://arpthef.my.id/Logo.webp" />
-	<meta property="og:description" content="Learn more about Mohammad Ariffansyah." />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://arpthef.my.id/about" />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="About me - arp" />
-	<meta name="twitter:description" content="Learn more about Mohammad Ariffansyah." />
-	<link rel="canonical" href="https://arpthef.my.id/about" />
-</svelte:head>
+<Seo
+	title="About Mohammad Ariffansyah - arpthef"
+	description="How Mohammad Ariffansyah got into programming, and the tools behind the work: backend development in Go and TypeScript, with React and Svelte on the front end."
+/>
 
 {#if data.theme === 'nol'}
 	<NolAbout />

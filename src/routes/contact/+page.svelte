@@ -1,19 +1,13 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import NolPage from '$lib/components/nol/Page.svelte';
 	import { EMAIL, socials } from '$lib/constant/contact';
 </script>
 
-<svelte:head>
-	<title>Contact - arp</title>
-	<meta name="description" content="Get in touch with Mohammad Ariffansyah." />
-	<meta name="author" content="Mohammad Ariffansyah" />
-	<meta property="og:title" content="Contact - arp" />
-	<meta property="og:image" content="https://arpthef.my.id/Logo.webp" />
-	<meta property="og:description" content="Get in touch with Mohammad Ariffansyah." />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://arpthef.my.id/contact" />
-	<link rel="canonical" href="https://arpthef.my.id/contact" />
-</svelte:head>
+<Seo
+	title="Contact Mohammad Ariffansyah - arpthef"
+	description="Get in touch with Mohammad Ariffansyah, a software engineer in Surabaya, Indonesia, by email, GitHub, LinkedIn, X or Instagram. Open to new opportunities."
+/>
 
 <NolPage title="Contact" character>
 	<div class="chat">

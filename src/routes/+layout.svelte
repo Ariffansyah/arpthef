@@ -113,6 +113,8 @@
 </script>
 
 <svelte:head>
+	<link rel="icon" href="/logo/{data.theme}.svg" type="image/svg+xml" />
+	<link rel="alternate icon" href="/logo/{data.theme}.webp" type="image/webp" />
 	{#if data.theme === 'nol'}
 		<link
 			href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Barlow+Condensed:wght@600;800&display=swap"

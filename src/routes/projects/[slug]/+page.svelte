@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { intersect } from '$lib/actions/intersect';
 	import { asset } from '$app/paths';
 	import { openLightbox } from '$lib/lightbox';
@@ -6,8 +7,8 @@
 	export let data;
 	$: project = data.project;
 
-	// images are either site-relative (/assets/…) or absolute Supabase Storage URLs
-	$: seoImage = project.images[0] ? new URL(project.images[0], 'https://arpthef.my.id').href : null;
+	// Social sites don't render SVG previews; without another image the card is used.
+	$: seoImage = project.images.find((img) => !img.toLowerCase().endsWith('.svg'));
 
 	$: galleryImages = project.images.filter((img) => !img.toLowerCase().includes('sourcecode'));
 
@@ -33,25 +34,11 @@
 	</div>
 {/snippet}
 
-<svelte:head>
-	<title>{project.name} - arp</title>
-	<meta name="description" content={project.description} />
-	<meta name="keywords" content={project.technologies?.map((t) => t.name).join(', ')} />
-	<meta name="author" content="arp" />
-	<meta property="og:title" content="{project.name} - arp" />
-	<meta property="og:description" content={project.description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://arpthef.my.id/projects/{project.slug}" />
-
-	{#if seoImage}
-		<meta property="og:image" content={seoImage} />
-		<meta name="twitter:image" content={seoImage} />
-	{/if}
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="{project.name} - arp" />
-	<meta name="twitter:description" content={project.description} />
-</svelte:head>
+<Seo
+	title="{project.name} - arpthef"
+	description={project.description || `${project.name}, a project by Mohammad Ariffansyah.`}
+	image={seoImage}
+/>
 
 <section
 	class="relative z-10 mx-auto w-full max-w-6xl px-6 py-10 sm:py-12 lg:px-10 lg:py-24"

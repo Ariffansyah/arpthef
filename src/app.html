@@ -16,8 +16,6 @@
 					document.documentElement.dataset.lite = '';
 			})();
 		</script>
-		<link rel="icon" href="%sveltekit.assets%/Logo.webp" />
-		<link rel="shortcut icon" href="%sveltekit.assets%/Logo.webp" />
 		<!-- Icons only: don't hold the first paint for a third-party stylesheet. -->
 		<link
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -33,9 +31,8 @@
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<!-- Titles, descriptions, canonical and og/twitter tags are per page, in each <svelte:head>. -->
+		<!-- Titles, descriptions, canonical and og/twitter tags are per page, in $lib/components/Seo.svelte. -->
 		%sveltekit.head%
-		<title>arpthef</title>
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

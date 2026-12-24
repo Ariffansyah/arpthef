@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<title>arpthef</title>
+	<path fill="#0c1844" d="M0 0h512v512H0z" />
+	<path fill="#c80036" d="M512 0v512H192z" />
+	<path fill="#0c1844" d="M138 416L165 448H405L445 160L418 128L129 160L169 192Z" />
+	<path fill="#fff5e1" fill-rule="evenodd" d="M191 64H363L418 128L378 416H138L83 352L96 256L169 192H313L317 160H129ZM216 256L175 320H295L304 256Z" />
+</svg>

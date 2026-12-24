@@ -1,6 +1,8 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { technologies } from '$lib/constant/apps';
 	import { EMAIL, socials } from '$lib/constant/contact';
+	import { SITE } from '$lib/constant/site';
 	import { intersect } from '$lib/actions/intersect';
 	import NolHome from '$lib/components/nol/Home.svelte';
 	import ExperienceTabs from '$lib/components/ExperienceTabs.svelte';
@@ -23,22 +25,34 @@
 			href: '#experience'
 		}
 	]);
+
+	// Tells search engines the site's name, and that these profiles are all the same person.
+	const profile = {
+		'@context': 'https://schema.org',
+		'@graph': [
+			{ '@type': 'WebSite', name: 'arpthef', url: `${SITE}/` },
+			{
+				'@type': 'Person',
+				name: 'Mohammad Ariffansyah',
+				alternateName: ['arp', 'arpthef'],
+				url: `${SITE}/`,
+				jobTitle: 'Software Engineer',
+				affiliation: { '@type': 'CollegeOrUniversity', name: 'State University of Surabaya' },
+				address: { '@type': 'PostalAddress', addressLocality: 'Surabaya', addressCountry: 'ID' },
+				knowsAbout: technologies.map((t) => t.name),
+				sameAs: socials.map((s) => s.url)
+			}
+		]
+	};
 </script>
 
+<Seo
+	title="Mohammad Ariffansyah (arpthef) - Software Engineer in Surabaya"
+	description="Mohammad Ariffansyah (arp) is an Informatics Engineering student at State University of Surabaya who builds full-stack web apps and backends with TypeScript and Go."
+/>
 <svelte:head>
-	<title>arp - Home</title>
-	<meta property="og:title" content="arpthef" />
-	<meta property="og:description" content="Welcome to arpthef portfolio." />
-	<meta property="og:image" content="https://arpthef.my.id/Logo.webp" />
-	<meta property="og:url" content="https://arpthef.my.id/" />
-	<meta property="og:type" content="website" />
-	<meta name="description" content="Arpthef personal website." />
-	<meta
-		name="keywords"
-		content="arpthef, portfolio, personal website, web developer, programmer, Ariffansyah, Mohammad Ariffansyah"
-	/>
-	<meta name="author" content="Mohammad Ariffansyah" />
-	<link rel="canonical" href="https://arpthef.my.id/" />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags, no-useless-escape -->
+	{@html `<script type="application/ld+json">${JSON.stringify(profile)}<\/script>`}
 </svelte:head>
 
 {#if data.theme === 'nol'}

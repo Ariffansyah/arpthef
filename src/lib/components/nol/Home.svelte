@@ -32,7 +32,8 @@
 		<div class="lead">
 			<p class="job in">Software Engineer • Surabaya, ID</p>
 			<h1 aria-label="Mohammad Ariffansyah">
-				<Cut text="Mohammad" /><Cut text="Ariffansyah" />
+				<Cut text="Mohammad" />
+				<Cut text="Ariffansyah" />
 			</h1>
 			<p class="box in" style="--i: 2">
 				{bio} <a href={resolve('/about')}>More about me →</a>

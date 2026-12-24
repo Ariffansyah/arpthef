@@ -1,28 +1,15 @@
 <script lang="ts">
 	export let data;
+	import Seo from '$lib/components/Seo.svelte';
 	import { intersect } from '$lib/actions/intersect';
 	import { resolve } from '$app/paths';
 	import NolProjects from '$lib/components/nol/Projects.svelte';
 </script>
 
-<svelte:head>
-	<title>Projects - arp</title>
-	<meta name="description" content="Explore some of my projects and works." />
-	<meta
-		name="keywords"
-		content="projects, works, portfolio, arp, arpthef, mohammad, ariffansyah, developer, programmer, backend, frontend, fullstack"
-	/>
-	<meta name="author" content="mohammad ariffansyah" />
-	<meta property="og:title" content="projects - arp" />
-	<meta property="og:image" content="https://arpthef.my.id/Logo.webp" />
-	<meta property="og:description" content="explore some of my projects and works." />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://arpthef.my.id/projects" />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="projects - arp" />
-	<meta name="twitter:description" content="explore some of my projects and works." />
-	<link rel="canonical" href="https://arpthef.my.id/projects" />
-</svelte:head>
+<Seo
+	title="Projects by Mohammad Ariffansyah - arpthef"
+	description="Web apps, backends, games, Discord bots and other software built by Mohammad Ariffansyah, with screenshots, write-ups and the technologies behind each one."
+/>
 
 {#if data.theme === 'nol'}
 	<NolProjects projects={data.projects} />
