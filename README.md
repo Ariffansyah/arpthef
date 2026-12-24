@@ -4,13 +4,15 @@ Source code of [arpthef.my.id](https://www.arpthef.my.id), the portfolio of Moha
 
 ## Screenshots
 
-|                NOL: Home                 |              NOL: Experience              |
-| :--------------------------------------: | :---------------------------------------: |
-|    ![Home](./static/assets/SS1.webp)     |  ![Experience](./static/assets/SS2.webp)  |
-|            **NOL: Projects**             |           **NOL: Project page**           |
-|  ![Projects](./static/assets/SS3.webp)   | ![Project page](./static/assets/SS4.webp) |
-|             **Comic: Home**              |                                           |
-| ![Comic theme](./static/assets/SS5.webp) |                                           |
+![Home page in the NOL theme](./static/assets/readme/home.webp)
+
+|                         About                          |                             Experience                             |
+| :----------------------------------------------------: | :----------------------------------------------------------------: |
+|    ![About page](./static/assets/readme/about.webp)    |     ![Experience page](./static/assets/readme/experience.webp)     |
+|                      **Projects**                      |                          **Project page**                          |
+| ![Projects page](./static/assets/readme/projects.webp) |    ![A project's own page](./static/assets/readme/project.webp)    |
+|                      **Contact**                       |                    **Home in the Comic theme**                     |
+|  ![Contact page](./static/assets/readme/contact.webp)  | ![Home page in the Comic theme](./static/assets/readme/comic.webp) |
 
 ## Features
 
