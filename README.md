@@ -1,63 +1,89 @@
-# arpthef - Personal Web Portfolio
+# arpthef
 
-Welcome to my personal web portfolio project!  
-This repository contains the source code for [arpthef](https://github.com/Ariffansyah/arpthef), built to showcase my work, skills, and background as a developer.
+Source code of [arpthef.my.id](https://www.arpthef.my.id), the portfolio of Mohammad Ariffansyah: projects, experience, awards and a way to get in touch.
 
-## Tech Stack
+## Screenshots
 
-- **Framework:** [Svelte](https://svelte.dev/)
-- **Languages:** TypeScript, JavaScript, HTML, CSS
-- **Runtime & Package Manager:** [Bun](https://bun.sh/)
+|                NOL: Home                 |              NOL: Experience              |
+| :--------------------------------------: | :---------------------------------------: |
+|    ![Home](./static/assets/SS1.webp)     |  ![Experience](./static/assets/SS2.webp)  |
+|            **NOL: Projects**             |           **NOL: Project page**           |
+|  ![Projects](./static/assets/SS3.webp)   | ![Project page](./static/assets/SS4.webp) |
+|             **Comic: Home**              |                                           |
+| ![Comic theme](./static/assets/SS5.webp) |                                           |
 
 ## Features
 
-- Modern, responsive design
-- Interactive components and smooth navigation
-- Projects and experience showcased
-- Contact information
+- **Two themes.** NOL is a violet and lime poster in a Persona 5 style, with a character drawn in ASCII. Comic is made of navy and crimson panels. The owner picks the one visitors see.
+- **Backstage.** A private page at `/backstage` to edit projects and experience, upload images and the CV, and switch the theme.
+- **AI chat.** Answers questions about arp from the same projects and experience the pages show.
+- **Themed page transitions**, which respect the reduced motion setting.
+- **SEO.** Per-page tags, structured data, and a sitemap built from the database.
 
-## Screenshots
-| ![Screenshot 1](./static/assets/SS1.webp) | ![Screenshot 2](./static/assets/SS2.webp) | ![Screenshot 3](./static/assets/SS3.webp) |
-|------------------------------------------|------------------------------------------|------------------------------------------|
-| ![Screenshot 4](./static/assets/SS4.webp) | ![Screenshot 5](./static/assets/SS5.webp) |                                          |
-## Getting Started (with Bun)
+## Tech stack
 
-To run this project locally using Bun:
+- [SvelteKit](https://svelte.dev/docs/kit) with Svelte 5 and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- [Supabase](https://supabase.com/) for the database, file storage and the backstage login
+- [Groq](https://groq.com/) for the AI chat
+- [Bun](https://bun.sh/) as the package manager, hosted on Vercel
 
-```bash
-git clone https://github.com/Ariffansyah/arpthef.git
-cd arpthef
+## Getting started
 
-bun install
+You need Bun, a Supabase project and a Groq API key.
 
-bun run dev
-```
+1. Clone and install:
 
-Then open [http://localhost:5173](http://localhost:5173) in your browser.
+   ```bash
+   git clone https://github.com/Ariffansyah/arpthef.git
+   cd arpthef
+   bun install
+   ```
 
-## Build
+2. Run [`supabase/schema.sql`](supabase/schema.sql) once in the Supabase SQL Editor. It creates the tables and the storage buckets.
 
-To build for production with Bun:
+3. Copy the example settings and fill them in:
 
-```bash
-bun run build
-```
+   ```bash
+   cp .env.example .env
+   ```
 
-## Learn More
+   | Variable                                          | What it is                                   |
+   | ------------------------------------------------- | -------------------------------------------- |
+   | `GROQ_API_KEY`                                    | Key for the AI chat                          |
+   | `SUPABASE_URL`                                    | Your project's URL                           |
+   | `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | API keys, used only on the server            |
+   | `ADMIN_EMAIL`                                     | The one Supabase Auth user allowed backstage |
 
-- [Svelte Documentation](https://svelte.dev/docs)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Bun Documentation](https://bun.sh/docs)
+4. Start it and open [localhost:5173](http://localhost:5173):
 
-## About Me
+   ```bash
+   bun run dev
+   ```
 
-I'm Ariffansyah, a passionate developer interested in web technologies, design, and user experience.  
-Feel free to reach out via the contact section of this site or through GitHub issues.
+A new database is empty and shows the Comic theme. Sign in at `/backstage` to add content or switch to NOL.
+
+## Scripts
+
+| Command           | What it does                       |
+| ----------------- | ---------------------------------- |
+| `bun run dev`     | Start the development server       |
+| `bun run build`   | Build for production               |
+| `bun run preview` | Serve the production build locally |
+| `bun run check`   | Type-check the project             |
+| `bun run lint`    | Check formatting and lint rules    |
+| `bun run format`  | Format every file                  |
+
+## Where things are
+
+| Path                     | What is there                           |
+| ------------------------ | --------------------------------------- |
+| `src/routes`             | Pages, the chat API and the sitemap     |
+| `src/lib/components/nol` | Everything drawn only in the NOL theme  |
+| `src/lib/server/db.ts`   | Database access and types               |
+| `src/lib/themes.ts`      | The list of themes                      |
+| `supabase/schema.sql`    | Tables, permissions and storage buckets |
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-Thank you for visiting my portfolio!
+[MIT](LICENSE)
