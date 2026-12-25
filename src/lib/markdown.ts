@@ -9,6 +9,11 @@ const md = new Marked({
 	breaks: true,
 	renderer: {
 		html: ({ text }) => escape(text),
+		text(token) {
+			// marked leaves text unescaped after an unclosed <pre>, <code>, <kbd> or <script>.
+			if ('escaped' in token) token.escaped = false;
+			return false;
+		},
 		link({ href, tokens }) {
 			// Allowed starts only: a blocked scheme could hide behind entities, which browsers decode.
 			return /^(https?:|mailto:|[/#?.])/i.test(href) ? false : this.parser.parseInline(tokens);

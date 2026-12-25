@@ -67,11 +67,12 @@ const ALLOWED_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 function sanitizeMessages(messages: { role: string; content: string }[]) {
 	return messages
 		.filter(m => m.role === 'user')
+		.slice(-20)
 		.map(m => ({
 			role: 'user' as const,
-			content: m.content.replace(/<[^>]*>/g, '').slice(0, 2000)
-		}))
-		.slice(-20);
+			// Cut before the regex: a long run of "<" makes it take seconds and blocks the server.
+			content: m.content.slice(0, 2000).replace(/<[^>]*>/g, '')
+		}));
 }
 
 export async function POST({ request }: { request: Request }) {

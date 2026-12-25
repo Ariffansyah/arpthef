@@ -42,5 +42,12 @@ for (const href of [
 	assert.match(renderMarkdown(`[x](${href})`), /<a href=/, `${href} must stay a link`);
 }
 assert.match(renderMarkdown('see https://a.b and me@a.b'), /https:\/\/a\.b".*mailto:me@a\.b/);
+for (const tag of ['pre', 'code', 'kbd', 'script']) {
+	assert.doesNotMatch(
+		renderMarkdown(`a <${tag}><img/src=x onerror=alert(1)>\n\nb <img/src=x onerror=alert(1)>`),
+		/<img/,
+		`text after <${tag}> must be escaped`
+	);
+}
 
 console.log('markdown ok');
