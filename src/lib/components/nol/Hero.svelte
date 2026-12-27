@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { DEFAULT_COLOR } from '$lib/themes';
 	import shadow from './shadow.json';
 
 	/** Canvas pixels per character: whole numbers, or seams show between the columns. */
@@ -12,21 +13,35 @@
 
 	let canvas: HTMLCanvasElement;
 
+	const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
 	const inks = shadow.colors.map((hex) => {
-		const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+		const rgb = channels(hex);
 		const light = (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255;
 		// Pure violet is dark by luminance alone, so the strongest channel counts more.
 		const glow = (Math.max(...rgb) / 255) * 0.6 + light * 0.4;
 		const level = Math.max(0, Math.min(SOLID, Math.round(((glow - 0.1) / 0.6) * SOLID)));
 		// Thin characters need a brighter ink than blocks to show on the dark page.
 		const lift = level < RAMP.length ? 1.4 : 1;
-		return { level, color: `rgb(${rgb.map((c) => Math.min(255, c * lift)).join()})` };
+		return { level, lift, rgb };
 	});
 
 	onMount(() => {
 		const ctx = canvas.getContext('2d')!;
 		let gone = false;
-		const page = getComputedStyle(canvas).getPropertyValue('--k');
+		const css = getComputedStyle(canvas);
+		const page = css.getPropertyValue('--k');
+		const [body, trim] = ['--shadow', '--cta'].map((name) => channels(css.getPropertyValue(name)));
+		const paints = inks.map(({ rgb, lift }) => {
+			let tint = rgb;
+			// He is drawn in purple and lime, so other colours keep only his brightness and whiteness.
+			if (document.documentElement.dataset.color !== DEFAULT_COLOR) {
+				const top = Math.max(...rgb) / 255;
+				const white = top && Math.min(...rgb) / 255 / top;
+				tint = (rgb[1] > rgb[2] ? trim : body).map((c) => top * (c + (255 - c) * white));
+			}
+			return `rgb(${tint.map((c) => Math.min(255, c * lift)).join()})`;
+		});
 
 		function draw() {
 			shadow.rows.forEach((row, r) => {
@@ -38,11 +53,12 @@
 				ctx.clip();
 				[...row].forEach((key, c) => {
 					if (key === ' ') return;
-					const { level, color } = inks[KEY.indexOf(key)];
+					const ink = KEY.indexOf(key);
+					const { level } = inks[ink];
 					const x = c * W;
 					ctx.fillStyle = page;
 					ctx.fillRect(x, y, W, H);
-					ctx.fillStyle = color;
+					ctx.fillStyle = paints[ink];
 					if (level === SOLID) {
 						ctx.fillRect(x, y, W, H * 0.8);
 					} else if (level >= RAMP.length) {

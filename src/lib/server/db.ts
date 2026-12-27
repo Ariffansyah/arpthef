@@ -7,7 +7,14 @@ import {
 	SUPABASE_SECRET_KEY,
 	ADMIN_EMAIL
 } from '$env/static/private';
-import { DEFAULT_THEME, isTheme, type Theme } from '$lib/themes';
+import {
+	DEFAULT_COLOR,
+	DEFAULT_THEME,
+	isColor,
+	isTheme,
+	type Color,
+	type Theme
+} from '$lib/themes';
 
 // Full access. anon/authenticated have no grants on our tables (see supabase/schema.sql),
 // so this server is the only way in.
@@ -70,14 +77,17 @@ export const PUBLIC_CACHE = {
 };
 
 /** Never throws: a missing row or a database hiccup shows the default look instead of an error page. */
-export async function getTheme(): Promise<Theme> {
+export async function getTheme(): Promise<{ theme: Theme; color: Color }> {
 	const { data, error } = await db
 		.from('settings')
-		.select('value')
-		.eq('key', 'theme')
-		.maybeSingle();
+		.select('key, value')
+		.in('key', ['theme', 'color']);
 	if (error) console.error('Could not read the theme:', error.message);
-	return isTheme(data?.value) ? data.value : DEFAULT_THEME;
+	const { theme, color } = Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
+	return {
+		theme: isTheme(theme) ? theme : DEFAULT_THEME,
+		color: isColor(color) ? color : DEFAULT_COLOR
+	};
 }
 
 export async function getProjects(limit?: number) {

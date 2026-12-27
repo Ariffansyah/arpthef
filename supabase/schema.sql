@@ -30,7 +30,8 @@ create table experiences (
 	created_at timestamptz not null default now()
 );
 
--- Site-wide choices made in /backstage, e.g. key 'theme', value 'comic' or 'nol'.
+-- Site-wide choices made in /backstage: key 'theme', value 'comic' or 'nol', and
+-- key 'color', a key of colors in src/lib/themes.ts.
 create table settings (
 	key text primary key,
 	value text not null

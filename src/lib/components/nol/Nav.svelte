@@ -123,7 +123,7 @@
 	}
 	a::after {
 		z-index: -2;
-		background: #7c4dff;
+		background: var(--shadow);
 		clip-path: polygon(3% 0, 100% 14%, 95% 100%, 0 86%);
 		translate: 4px 5px;
 	}
@@ -170,7 +170,8 @@
 		width: 44px;
 		height: 40px;
 		border: 2px solid #fff;
-		background: #7c4dff;
+		background: var(--shadow);
+		color: var(--on-shadow);
 		transform: skewX(-12deg);
 		transition: scale 0.16s var(--snap);
 	}
@@ -254,7 +255,7 @@
 		.nav::before {
 			background:
 				linear-gradient(var(--surface) 45%, transparent),
-				radial-gradient(#4e22c8 2.4px, transparent 3px) 0 0 / 14px 14px,
+				radial-gradient(var(--main-deep) 2.4px, transparent 3px) 0 0 / 14px 14px,
 				var(--surface);
 		}
 		.nav::after {
@@ -309,7 +310,7 @@
 			-webkit-text-stroke: 0;
 		}
 		a.active .word b:nth-child(even) {
-			color: #5b2be0;
+			color: var(--main);
 		}
 		button {
 			--u: calc(var(--side) / 100);

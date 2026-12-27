@@ -9,7 +9,7 @@ import {
 	getProjects,
 	isAdmin
 } from '$lib/server/db';
-import { isTheme, themes } from '$lib/themes';
+import { colors, isColor, isTheme, themes } from '$lib/themes';
 
 export const load = async ({ cookies }) => {
 	const admin = await getAdmin(cookies);
@@ -130,6 +130,18 @@ export const actions = {
 		return error
 			? fail(400, { message: error.message })
 			: { message: `${themes[theme].name} is live. Visitors see it within a minute or so.` };
+	},
+
+	setColor: async ({ request, cookies }) => {
+		if (!(await getAdmin(cookies))) return expired();
+		const color = str(await request.formData(), 'color');
+		if (!isColor(color)) return fail(400, { message: 'Unknown color.' });
+		const { error } = await db.from('settings').upsert({ key: 'color', value: color });
+		return error
+			? fail(400, { message: error.message })
+			: {
+					message: `NOL is now ${colors[color].toLowerCase()}. While it is live, visitors see the change within a minute or so.`
+				};
 	},
 
 	uploadCv: async ({ request, cookies }) => {

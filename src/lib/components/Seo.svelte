@@ -7,7 +7,7 @@
 		$props();
 
 	const url = $derived(SITE + page.url.pathname);
-	const card = $derived(new URL(image ?? `/logo/${page.data.theme}-card.webp`, SITE).href);
+	const card = $derived(new URL(image ?? `/logo/${page.data.logo}-card.webp`, SITE).href);
 </script>
 
 <svelte:head>

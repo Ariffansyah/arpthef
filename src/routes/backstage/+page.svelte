@@ -3,7 +3,7 @@
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { Project, Experience } from '$lib/server/db';
 	import { renderMarkdown } from '$lib/markdown';
-	import { themes } from '$lib/themes';
+	import { colors, themes } from '$lib/themes';
 	import { technologies as skills } from '$lib/constant/apps';
 
 	let { data, form } = $props();
@@ -272,6 +272,21 @@
 						<li class="border-edge bg-card flex flex-col items-start gap-3 border p-6">
 							<h2 class="text-ink text-xl font-black">{theme.name}</h2>
 							<p class="text-ink-muted flex-1 text-sm">{theme.about}</p>
+							{#if id === 'nol'}
+								<div class="flex flex-wrap gap-x-6" role="group" aria-label="NOL color">
+									{#each Object.entries(colors) as [color, name] (color)}
+										<button
+											class="py-3 text-xs font-black tracking-widest uppercase {data.color === color
+												? 'text-brand underline underline-offset-4'
+												: 'text-ink-faint hover:text-ink'}"
+											formaction="?/setColor"
+											name="color"
+											value={color}
+											aria-pressed={data.color === color}>{name}</button
+										>
+									{/each}
+								</div>
+							{/if}
 							{#if data.theme === id}
 								<p class="text-brand py-3 text-xs font-black tracking-widest uppercase">Live now</p>
 							{:else}

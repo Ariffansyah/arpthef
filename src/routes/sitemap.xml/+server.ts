@@ -2,7 +2,7 @@ import { SITE } from '$lib/constant/site';
 import { getProjects, getTheme, PUBLIC_CACHE } from '$lib/server/db';
 
 export const GET = async () => {
-	const [projects, theme] = await Promise.all([getProjects(), getTheme()]);
+	const [projects, { theme }] = await Promise.all([getProjects(), getTheme()]);
 	const paths = [
 		'/',
 		'/about',

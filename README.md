@@ -16,8 +16,8 @@ Source code of [arpthef.my.id](https://www.arpthef.my.id), the portfolio of Moha
 
 ## Features
 
-- **Two themes.** NOL is a violet and lime poster in a Persona 5 style, with a character drawn in ASCII. Comic is made of navy and crimson panels. The owner picks the one visitors see.
-- **Backstage.** A private page at `/backstage` to edit projects and experience, upload images and the CV, and switch the theme.
+- **Two themes.** NOL is a poster in a Persona 5 style, in seven color pairs, with a character drawn in ASCII. Comic is made of navy and crimson panels. The owner picks the theme and color visitors see.
+- **Backstage.** A private page at `/backstage` to edit projects and experience, upload images and the CV, and switch the theme or its color.
 - **AI chat.** Answers questions about arp from the same projects and experience the pages show.
 - **Themed page transitions**, which respect the reduced motion setting.
 - **SEO.** Per-page tags, structured data, and a sitemap built from the database.
@@ -83,7 +83,7 @@ A new database is empty and shows the Comic theme. Sign in at `/backstage` to ad
 | `src/routes`             | Pages, the chat API and the sitemap     |
 | `src/lib/components/nol` | Everything drawn only in the NOL theme  |
 | `src/lib/server/db.ts`   | Database access and types               |
-| `src/lib/themes.ts`      | The list of themes                      |
+| `src/lib/themes.ts`      | The list of themes and NOL's colors     |
 | `supabase/schema.sql`    | Tables, permissions and storage buckets |
 
 ## License

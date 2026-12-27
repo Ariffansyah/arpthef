@@ -121,7 +121,7 @@
 		transform-origin: 50% 100%;
 	}
 	.slats div:nth-child(3n)::before {
-		background: #7c4dff;
+		background: var(--shadow);
 	}
 	.out .slats div::before,
 	.out .slats div::after {

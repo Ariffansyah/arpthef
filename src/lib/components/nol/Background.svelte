@@ -26,13 +26,13 @@
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
-		background: #5b2be0;
+		background: var(--main);
 	}
 	/* Moves by exactly one repeat of the pattern, so the loop has no seam. */
 	.bands {
 		position: absolute;
 		inset: -20% -320px;
-		background: repeating-linear-gradient(90deg, #4e22c8 0 160px, #5b2be0 160px 320px);
+		background: repeating-linear-gradient(90deg, var(--main-deep) 0 160px, var(--main) 160px 320px);
 		transform: skewX(-24deg);
 		will-change: translate;
 		animation: slide 14s linear infinite;
@@ -40,7 +40,7 @@
 	.dots {
 		position: absolute;
 		inset: 0;
-		background: radial-gradient(#120a24 1.8px, transparent 2.4px) 0 0 / 14px 14px;
+		background: radial-gradient(var(--surface) 1.8px, transparent 2.4px) 0 0 / 14px 14px;
 		opacity: 0.55;
 		mask: linear-gradient(15deg, #000, transparent 55%);
 	}
@@ -49,7 +49,7 @@
 	.star div {
 		position: absolute;
 		inset: 13%;
-		background: #120a24;
+		background: var(--surface);
 		clip-path: polygon(
 			50% 0,
 			61.8% 33.8%,
@@ -71,15 +71,15 @@
 		rotate: 14deg;
 	}
 	.star > div {
-		background: #5b2be0;
+		background: var(--main);
 	}
 	.star > div > div {
-		background: #120a24;
+		background: var(--surface);
 	}
 	b {
 		position: absolute;
 		top: 100%;
-		color: #120a24;
+		color: var(--surface);
 		font-family: 'Fira Code', monospace;
 		line-height: 1;
 		white-space: nowrap;
@@ -87,7 +87,7 @@
 		animation: climb linear infinite;
 	}
 	b:nth-of-type(even) {
-		color: #c8ff2e;
+		color: var(--cta);
 		opacity: 0.35;
 	}
 	@keyframes slide {

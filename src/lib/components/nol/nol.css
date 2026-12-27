@@ -1,6 +1,5 @@
 /* The NOL theme's pages. Nested under .nol, so none of it reaches the comic theme. */
 .nol {
-	--violet: #5b2be0;
 	--hot: var(--cta);
 	--k: var(--surface);
 	--snap: cubic-bezier(0.2, 1.5, 0.4, 1);
@@ -43,7 +42,7 @@
 		font-style: normal;
 		text-align: center;
 		box-shadow:
-			0 0.09em 0 #b7a6f0,
+			0 0.09em 0 var(--key-side),
 			0 0.09em 0 0.035em var(--k);
 		rotate: -2deg;
 		transition:
@@ -54,15 +53,15 @@
 	.cut i:nth-child(3n) {
 		background: var(--hot);
 		box-shadow:
-			0 0.09em 0 #7da80a,
+			0 0.09em 0 var(--cta-deep),
 			0 0.09em 0 0.035em var(--k);
 		rotate: 2.5deg;
 	}
 	.cut i:nth-child(4n + 2) {
-		background: #2c1a55;
+		background: var(--key);
 		color: #fff;
 		box-shadow:
-			0 0.09em 0 #7c4dff,
+			0 0.09em 0 var(--shadow),
 			0 0.09em 0 0.035em var(--k);
 		rotate: 1deg;
 	}
@@ -180,7 +179,7 @@
 		--bg: var(--hot);
 	}
 	.cta .me:nth-child(n + 3) {
-		--bg: #2c1a55;
+		--bg: var(--key);
 		--fg: #fff;
 	}
 	.me:is(:hover, :focus-visible) {
@@ -376,7 +375,7 @@
 	.row small {
 		display: block;
 		font-size: 1.05rem;
-		color: #dcd5f0;
+		color: var(--ink-muted);
 	}
 	.row time {
 		margin-left: auto;
@@ -428,7 +427,7 @@
 	.stat b {
 		display: block;
 		font-size: 1.15rem;
-		color: var(--violet);
+		color: var(--main);
 	}
 	/* Each part steps back to the left, along the lean of the sidebar and the slab. */
 	.story {
@@ -617,7 +616,7 @@
 		color: var(--k);
 	}
 	.feature:is(:hover, :focus-visible) h2 {
-		color: var(--violet);
+		color: var(--main);
 	}
 	.feature .tech li {
 		color: #fff;
@@ -653,7 +652,7 @@
 		font-size: 2.5rem;
 	}
 	.card h2 small {
-		color: var(--violet);
+		color: var(--main);
 	}
 	.card p {
 		margin: 0 10px 10px;
@@ -941,7 +940,7 @@
 	}
 	.picks span {
 		justify-self: end;
-		color: var(--violet);
+		color: var(--main);
 		font-size: 1.3rem;
 		text-transform: none;
 		overflow-wrap: anywhere;
@@ -1006,7 +1005,7 @@
 			grid-row: 1 / -1;
 			align-self: start;
 			padding: 30px 36px 34px;
-			box-shadow: 10px 10px 0 #7c4dff;
+			box-shadow: 10px 10px 0 var(--shadow);
 			rotate: 0.6deg;
 			animation: nol-deal 0.22s ease-out;
 		}

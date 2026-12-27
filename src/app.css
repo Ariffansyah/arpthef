@@ -120,36 +120,98 @@
 	color: var(--ink);
 }
 
-/* NOL: a violet and lime poster. After .dark, which both themes carry. */
+/* NOL: a two-colour poster, purple and lime unless data-color says otherwise. After .dark, which
+   both themes carry. */
 :root[data-theme='nol'] {
+	--main: #5b2be0;
+	--main-deep: #4e22c8;
 	--surface: #120a24;
 	--card: #21143f;
 	--ink: #fff;
 	--ink-muted: #dcd5f0;
 	--ink-faint: #b9aedb;
-	--brand: #c8ff2e;
-	--brand-hover: #dcff7a;
 	--cta: #c8ff2e;
-	--cta-ink: #120a24;
+	--cta-deep: #7da80a;
+	--cta-stripe: #b4ea1c;
+	--cta-ink: var(--surface);
+	--brand: var(--cta);
+	--brand-hover: #dcff7a;
 	--edge: rgb(255 255 255 / 0.35);
 	--edge-strong: #fff;
 	--edge-ink: #fff;
 	--shadow: #7c4dff;
-	--pop: #c8ff2e;
-	--on-pop: #120a24;
+	--on-shadow: #fff;
+	--key: #2c1a55;
+	--key-side: #b7a6f0;
+	--off: #3a2b63;
+	--hint: #5a4d7d;
+	--pop: var(--cta);
+	--on-pop: var(--surface);
 	--plate-a: transparent;
 	--plate-b: transparent;
 	--label: #fff;
-	--label-ink: #120a24;
+	--label-ink: var(--surface);
 	--note: #fff;
-	--note-ink: #120a24;
-	--label-edge: #120a24;
-	--title-edge: #120a24;
+	--note-ink: var(--surface);
+	--label-edge: var(--surface);
+	--title-edge: var(--surface);
 	--display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 	--display-weight: 800;
 	--display-tracking: 0;
 
 	font-family: 'Barlow', sans-serif;
+}
+/* Every other colour sets four values, and the shades between are mixed from them. The character
+   reads --surface, --cta and --shadow in script, so those stay plain six-digit hex. */
+:root[data-theme='nol']:not([data-color='purple']) {
+	--main-deep: color-mix(in srgb, var(--main) 86%, #000);
+	--card: color-mix(in srgb, var(--main) 20%, var(--surface));
+	--ink-muted: color-mix(in srgb, var(--shadow) 18%, #fff);
+	--ink-faint: color-mix(in srgb, var(--shadow) 40%, #fff);
+	--cta-deep: color-mix(in srgb, var(--cta) 65%, #000);
+	--cta-stripe: color-mix(in srgb, var(--cta) 90%, #000);
+	--brand-hover: color-mix(in srgb, var(--cta) 65%, #fff);
+	--on-shadow: var(--surface);
+	--key: color-mix(in srgb, var(--main) 35%, var(--surface));
+	--key-side: color-mix(in srgb, var(--shadow) 45%, #fff);
+	--off: color-mix(in srgb, var(--main) 50%, var(--surface));
+	--hint: color-mix(in srgb, var(--surface) 65%, #fff);
+}
+:root[data-theme='nol'][data-color='jade'] {
+	--main: #007f5c;
+	--surface: #04201a;
+	--cta: #ffc83d;
+	--shadow: #19d39a;
+}
+:root[data-theme='nol'][data-color='pink'] {
+	--main: #d6187a;
+	--surface: #260a1b;
+	--cta: #5cf2ff;
+	--shadow: #ff62b0;
+}
+:root[data-theme='nol'][data-color='red'] {
+	--main: #cf1230;
+	--surface: #22070c;
+	--cta: #f4ff52;
+	--shadow: #ff5a68;
+}
+:root[data-theme='nol'][data-color='blue'] {
+	--main: #1a4fe0;
+	--surface: #071233;
+	--cta: #ffab2e;
+	--shadow: #5c93ff;
+}
+:root[data-theme='nol'][data-color='orange'] {
+	--main: #c2460a;
+	--surface: #241005;
+	--cta: #7ff0e4;
+	--shadow: #ff8a3d;
+}
+:root[data-theme='nol'][data-color='black'] {
+	--main: #3b3b47;
+	--surface: #0f0f14;
+	--cta: #ff5a4a;
+	--shadow: #9a9aad;
 }
 :root[data-theme='nol'] :is(.komik, .tekan) {
 	border-radius: 0;

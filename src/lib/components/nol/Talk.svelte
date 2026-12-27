@@ -195,7 +195,10 @@
 		justify-items: end;
 		gap: 26px;
 		padding: 16vh 4vw 5vh;
-		background: linear-gradient(transparent, rgb(18 10 36 / 0.85) 60%);
+		background: linear-gradient(
+			transparent,
+			color-mix(in srgb, var(--surface) 85%, transparent) 60%
+		);
 		color: #fff;
 		text-shadow: none;
 		pointer-events: none;
@@ -211,14 +214,14 @@
 		left: 3vw;
 		width: var(--face);
 		aspect-ratio: 5 / 6;
-		filter: var(--line) drop-shadow(-9px 9px #7c4dff);
+		filter: var(--line) drop-shadow(-9px 9px var(--shadow));
 		animation: from-left 0.35s var(--snap) backwards;
 	}
 	.portrait div {
 		position: relative;
 		height: 100%;
 		overflow: hidden;
-		background: repeating-linear-gradient(114deg, var(--cta) 0 34px, #b4ea1c 34px 68px);
+		background: repeating-linear-gradient(114deg, var(--cta) 0 34px, var(--cta-stripe) 34px 68px);
 		clip-path: polygon(9% 4%, 100% 0, 92% 97%, 0 100%);
 	}
 	.portrait :global(canvas) {
@@ -312,7 +315,7 @@
 		clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
 	}
 	.pages button:disabled {
-		background: #3a2b63;
+		background: var(--off);
 		color: var(--ink-faint);
 	}
 	.pages button:not(:disabled):is(:hover, :focus-visible) {
@@ -326,8 +329,8 @@
 	.asked span {
 		margin-right: 10px;
 		padding: 1px 9px 2px;
-		background: #7c4dff;
-		color: #fff;
+		background: var(--shadow);
+		color: var(--on-shadow);
 		font: 800 1rem/1.2 var(--display);
 		text-transform: uppercase;
 	}
@@ -395,7 +398,7 @@
 		transform: skewX(-10deg);
 	}
 	input::placeholder {
-		color: #5a4d7d;
+		color: var(--hint);
 	}
 	input:focus {
 		border-color: var(--cta);
@@ -411,7 +414,7 @@
 		clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 	}
 	form button:disabled {
-		background: #3a2b63;
+		background: var(--off);
 		color: var(--ink-faint);
 	}
 	form button:not(:disabled):is(:hover, :focus-visible) {
