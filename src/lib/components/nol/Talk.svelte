@@ -42,6 +42,11 @@
 		document.getElementById('chat-toggle')?.focus();
 	}
 
+	/** Runs on press, so a text selection dragged out of the box does not count. The toggle closes the chat itself. */
+	function onpointerdown(e: PointerEvent) {
+		if (!(e.target as Element).closest('#arp-chat, #chat-toggle')) open = false;
+	}
+
 	/** Types a new answer out letter by letter, keeping its markup. A click shows the rest at once. */
 	function type(node: HTMLElement) {
 		const fresh = !turn.seen;
@@ -84,7 +89,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && open && close()} />
+<svelte:window onkeydown={(e) => e.key === 'Escape' && open && close()} {onpointerdown} />
 
 {#if open}
 	<div
@@ -255,7 +260,6 @@
 	.speech {
 		position: relative;
 		width: calc(100% - var(--face) * 0.9);
-		max-width: 1080px;
 		filter: var(--line) drop-shadow(9px 9px var(--cta));
 		animation: from-right 0.35s var(--snap) 60ms backwards;
 	}
