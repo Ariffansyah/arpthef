@@ -1,6 +1,96 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Font Awesome Free 6.5.2 (https://fontawesome.com/license/free, fonts under SIL OFL 1.1), cut down from
+   270 KB to the icons used here. A new icon must be added to the font file as well as to this list. */
+@font-face {
+	font-family: 'Icons Solid';
+	font-display: block;
+	src: url('./lib/assets/icons-solid.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Icons Brands';
+	font-display: block;
+	src: url('./lib/assets/icons-brands.woff2') format('woff2');
+}
+.fa-solid,
+.fa-brands {
+	display: inline-block;
+	font-family: 'Icons Solid';
+	font-weight: 400;
+	font-style: normal;
+	font-variant: normal;
+	line-height: 1;
+	text-rendering: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+.fa-brands {
+	font-family: 'Icons Brands';
+}
+.fa-lg {
+	font-size: 1.25em;
+	line-height: 0.05em;
+	vertical-align: -0.075em;
+}
+.fa-house::before {
+	content: '\f015';
+}
+.fa-user::before {
+	content: '\f007';
+}
+.fa-briefcase::before {
+	content: '\f0b1';
+}
+.fa-code::before {
+	content: '\f121';
+}
+.fa-paper-plane::before {
+	content: '\f1d8';
+}
+.fa-caret-left::before {
+	content: '\f0d9';
+}
+.fa-caret-right::before {
+	content: '\f0da';
+}
+.fa-xmark::before {
+	content: '\f00d';
+}
+.fa-robot::before {
+	content: '\f544';
+}
+.fa-file-arrow-down::before {
+	content: '\f56d';
+}
+.fa-arrow-up::before {
+	content: '\f062';
+}
+.fa-arrow-right::before {
+	content: '\f061';
+}
+.fa-trophy::before {
+	content: '\f091';
+}
+.fa-medal::before {
+	content: '\f5a2';
+}
+.fa-envelope::before {
+	content: '\f0e0';
+}
+.fa-github::before {
+	content: '\f09b';
+}
+.fa-linkedin::before {
+	content: '\f08c';
+}
+.fa-x-twitter::before {
+	content: '\e61b';
+}
+.fa-instagram::before {
+	content: '\f16d';
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 /* Laptop-height screens, where the home hero has to share the first view with the dock. */
 @custom-variant short (@media (width >= 64rem) and (height < 50rem));

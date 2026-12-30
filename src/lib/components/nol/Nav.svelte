@@ -374,15 +374,20 @@
 			translate: 0 -4px;
 		}
 	}
+	/* A transform, since an endless clip-path animation keeps the page redrawing. */
 	@keyframes wobble {
 		50% {
-			clip-path: polygon(2% 10%, 99% 5%, 97% 92%, 0 88%);
+			transform: skewX(-5deg) scaleY(0.9);
 		}
 	}
 	@keyframes slide-in {
 		from {
 			translate: -110% 0;
 		}
+	}
+	:global([data-lite]) a::before,
+	:global([data-lite]) .face {
+		animation: none !important;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.nav,

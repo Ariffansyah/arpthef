@@ -62,7 +62,7 @@
 				? page.url.pathname === '/' && !activeHash
 				: page.url.pathname.startsWith(l.path);
 
-	// NOL's shutters replace the goo, except in reduced motion, where the goo is already a plain fade.
+	// NOL's cut-in replaces the goo, except in reduced motion, where the goo is already a plain fade.
 	onNavigate((nav) => {
 		if (data.theme !== 'nol' || matchMedia('(prefers-reduced-motion: reduce)').matches)
 			return symbioteNavigate(nav);
@@ -121,6 +121,8 @@
 			href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Barlow+Condensed:wght@600;800&display=swap"
 			rel="stylesheet"
 		/>
+	{:else}
+		<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
 	{/if}
 </svelte:head>
 

@@ -91,14 +91,17 @@
 		height: 100%;
 		width: auto;
 		max-width: none;
-		mask: linear-gradient(#000 84%, transparent);
-		animation: nol-breathe 3.4s ease-in-out infinite alternate;
+		aspect-ratio: 3355 / 3060;
+		animation: nol-breathe 3.4s steps(12) infinite alternate;
 	}
 	/* He prints from the top down once the canvas has something to show. */
 	.hero canvas[data-drawn] {
 		animation:
 			nol-print 0.7s steps(38) backwards,
-			nol-breathe 3.4s ease-in-out 0.7s infinite alternate;
+			nol-breathe 3.4s steps(12) 0.7s infinite alternate;
+	}
+	:root[data-lite] & .hero canvas {
+		animation: none;
 	}
 	/* Runs far past the edge, since the lean drifts further left the taller it is. */
 	.slab {

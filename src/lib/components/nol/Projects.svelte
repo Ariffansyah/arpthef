@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { intersect } from '$lib/actions/intersect';
+	import { thumb } from '$lib/thumb';
 	import type { Project } from '$lib/server/db';
 	import Page from './Page.svelte';
 
@@ -22,7 +23,13 @@
 {/snippet}
 
 {#snippet art(p: Project, loading: 'lazy' | 'eager')}
-	<img class="art" src={p.images[0] ?? '/assets/placeholder.webp'} alt="" {loading} />
+	<img
+		class="art"
+		src={thumb(p.images[0], loading === 'eager' ? 1200 : 640)}
+		alt=""
+		{loading}
+		decoding="async"
+	/>
 {/snippet}
 
 <Page title="Projects">

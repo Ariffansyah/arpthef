@@ -28,14 +28,15 @@
 		overflow: hidden;
 		background: var(--main);
 	}
-	/* Moves by exactly one repeat of the pattern, so the loop has no seam. */
+	/* Moves by exactly one repeat of the pattern, so the loop has no seam. Twelve steps a second, like the
+	   glyphs below: the browser redraws the page only on a step, not 60 times a second. */
 	.bands {
 		position: absolute;
 		inset: -20% -320px;
 		background: repeating-linear-gradient(90deg, var(--main-deep) 0 160px, var(--main) 160px 320px);
 		transform: skewX(-24deg);
 		will-change: translate;
-		animation: slide 14s linear infinite;
+		animation: slide 14s steps(168) infinite;
 	}
 	.dots {
 		position: absolute;
@@ -84,7 +85,7 @@
 		line-height: 1;
 		white-space: nowrap;
 		opacity: 0.4;
-		animation: climb linear infinite;
+		animation: climb steps(300) infinite;
 	}
 	b:nth-of-type(even) {
 		color: var(--cta);
